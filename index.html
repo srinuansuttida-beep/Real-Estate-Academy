@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Baan Academy — หลักสูตรนายหน้าอสังหาริมทรัพย์มืออาชีพ</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+      --color-text-primary: #0F1117;
+      --color-text-secondary: #6B7280;
+      --color-background-primary: #FFFFFF;
+      --color-background-secondary: #F7F8FA;
+      --color-border-tertiary: #E5E7EB;
+      --color-border-secondary: #D1D5DB;
+      --border-radius-lg: 12px;
+      --border-radius-md: 8px;
+      --border-radius-sm: 6px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --color-text-primary: #F3F4F6;
+        --color-text-secondary: #9CA3AF;
+        --color-background-primary: #1A1B1E;
+        --color-background-secondary: #25262B;
+        --color-border-tertiary: #2E3038;
+        --color-border-secondary: #3A3D45;
+      }
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-background-secondary);
+      color: var(--color-text-primary);
+      min-height: 100vh;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      background: linear-gradient(135deg, #0C447C 0%, #185FA5 55%, #1E73C4 100%);
+      padding: 48px 20px 56px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 280px; height: 280px;
+      background: rgba(255,255,255,0.04);
+      border-radius: 50%;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -40px;
+      width: 200px; height: 200px;
+      background: rgba(255,255,255,0.03);
+      border-radius: 50%;
+    }
+    .hero-inner { max-width: 600px; margin: 0 auto; position: relative; z-index: 1; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,0.15);
+      border: 0.5px solid rgba(255,255,255,0.25);
+      color: #B5D4F4;
+      font-size: 11px; font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+      letter-spacing: 0.3px;
+    }
+    .hero-title {
+      font-size: 30px; font-weight: 700;
+      color: #fff;
+      line-height: 1.2;
+      margin-bottom: 8px;
+      letter-spacing: -0.3px;
+    }
+    .hero-title span { color: #7FC3F7; }
+    .hero-sub {
+      font-size: 14px; color: #B5D4F4;
+      line-height: 1.6;
+      margin-bottom: 24px;
+      max-width: 420px;
+    }
+    .hero-stats {
+      display: flex; gap: 20px; flex-wrap: wrap;
+    }
+    .hero-stat {
+      display: flex; flex-direction: column; gap: 2px;
+    }
+    .hero-stat-num {
+      font-size: 22px; font-weight: 600; color: #fff;
+    }
+    .hero-stat-label {
+      font-size: 11px; color: #85B7EB;
+    }
+    .hero-divider {
+      width: 1px; height: 36px;
+      background: rgba(255,255,255,0.15);
+      align-self: center;
+    }
+
+    /* ── Page body ── */
+    .page { max-width: 600px; margin: 0 auto; padding: 24px 16px 48px; }
+
+    /* ── Section header ── */
+    .section-row {
+      display: flex; align-items: center; gap: 8px;
+      margin: 28px 0 12px;
+    }
+    .section-row:first-child { margin-top: 0; }
+    .section-label {
+      font-size: 11px; font-weight: 600;
+      color: var(--color-text-secondary);
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .section-line {
+      flex: 1; height: 0.5px;
+      background: var(--color-border-tertiary);
+    }
+    .section-count {
+      font-size: 11px; color: var(--color-text-secondary);
+      background: var(--color-background-primary);
+      border: 0.5px solid var(--color-border-tertiary);
+      padding: 1px 7px;
+      border-radius: 10px;
+    }
+
+    /* ── Lesson card ── */
+    .lesson-card {
+      background: var(--color-background-primary);
+      border: 0.5px solid var(--color-border-tertiary);
+      border-radius: var(--border-radius-lg);
+      margin-bottom: 8px;
+      overflow: hidden;
+      text-decoration: none;
+      display: block;
+      transition: border-color 0.18s, box-shadow 0.18s, transform 0.12s;
+      position: relative;
+    }
+    .lesson-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      transform: translateY(-1px);
+    }
+    .lesson-card-inner {
+      display: flex; align-items: center; gap: 14px;
+      padding: 14px 16px;
+    }
+    .lc-accent {
+      width: 3px; height: 44px;
+      border-radius: 2px;
+      flex-shrink: 0;
+      background: var(--accent);
+    }
+    .lc-icon {
+      width: 40px; height: 40px;
+      border-radius: var(--border-radius-md);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+      background: var(--accent-bg);
+      color: var(--accent);
+    }
+    .lc-info { flex: 1; min-width: 0; }
+    .lc-title {
+      font-size: 13.5px; font-weight: 500;
+      color: var(--color-text-primary);
+      line-height: 1.3;
+      margin-bottom: 3px;
+    }
+    .lc-sub {
+      font-size: 12px;
+      color: var(--color-text-secondary);
+      line-height: 1.4;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .lc-right {
+      display: flex; flex-direction: column;
+      align-items: flex-end; gap: 5px;
+      flex-shrink: 0;
+    }
+    .lc-badge {
+      font-size: 10px; font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 10px;
+      background: var(--accent-bg);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .lc-arrow {
+      font-size: 14px;
+      color: var(--color-text-secondary);
+      opacity: 0.6;
+    }
+    .lesson-card:hover .lc-arrow { opacity: 1; color: var(--accent); }
+
+    /* ── Quiz card (special) ── */
+    .quiz-card {
+      background: linear-gradient(135deg, #FFFBF0, #FFF7E0);
+      border: 0.5px solid #EF9F27;
+    }
+    .quiz-card:hover { border-color: #D4860F; }
+    .quiz-card .lc-accent { background: #EF9F27; }
+    .quiz-card .lc-icon { background: #FAEEDA; color: #633806; }
+    .quiz-card .lc-badge { background: #FAEEDA; color: #633806; }
+    .quiz-card .lc-arrow { color: #A36510; }
+    @media (prefers-color-scheme: dark) {
+      .quiz-card { background: rgba(239,159,39,0.06); }
+    }
+
+    /* ── Info bar ── */
+    .info-bar {
+      background: var(--color-background-primary);
+      border: 0.5px solid var(--color-border-tertiary);
+      border-radius: var(--border-radius-lg);
+      padding: 14px 16px;
+      display: flex; align-items: center; gap: 12px;
+      margin-top: 28px;
+    }
+    .info-bar-icon {
+      width: 36px; height: 36px;
+      background: #E6F1FB;
+      border-radius: var(--border-radius-md);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 17px; color: #185FA5;
+      flex-shrink: 0;
+    }
+    .info-bar-text { flex: 1; }
+    .info-bar-title { font-size: 13px; font-weight: 500; color: var(--color-text-primary); }
+    .info-bar-sub { font-size: 12px; color: var(--color-text-secondary); margin-top: 2px; line-height: 1.5; }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 24px 16px;
+      font-size: 11px;
+      color: var(--color-text-secondary);
+      border-top: 0.5px solid var(--color-border-tertiary);
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Hero ── -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <i class="ti ti-building-estate"></i>
+      Baan Academy
+    </div>
+    <h1 class="hero-title">หลักสูตร<span>นายหน้า</span><br>มืออาชีพ</h1>
+    <p class="hero-sub">ความรู้ครบครันสำหรับนายหน้าอสังหาริมทรัพย์ไทย — ตั้งแต่ประเภทการขาย ไปจนถึงกฎหมายและการเงิน</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">8</div>
+        <div class="hero-stat-label">บทเรียน</div>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">3</div>
+        <div class="hero-stat-label">หมวดวิชา</div>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">1</div>
+        <div class="hero-stat-label">Quiz + Scenario</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ── Content ── -->
+<main class="page">
+
+  <!-- SALES MODULE -->
+  <div class="section-row">
+    <span class="section-label">หมวดการขาย — Sales</span>
+    <div class="section-line"></div>
+    <span class="section-count">5 บทเรียน</span>
+  </div>
+
+  <a class="lesson-card" href="baan_academy_sales_course_v4.html"
+     style="--accent:#185FA5; --accent-bg:#E6F1FB;">
+    <div class="lesson-card-inner">
+      <div class="lc-accent"></div>
+      <div class="lc-icon"><i class="ti ti-category"></i></div>
+      <div class="lc-info">
+        <div class="lc-title">Sale 1 — การขายอสังหาฯ มืออาชีพ</div>
+        <div class="lc-sub">ประเภทการขาย · Presale & Resale · Best Practice · เอกสารโอน</div>
+      </div>
+      <div class="lc-right">
+        <span class="lc-badge">Sales Module</span>
+        <i class="ti ti-chevron-right lc-arrow"></i>
+      </div>
+    </div>
+  </a>
+
+  <a class="lesson-card" href="baan_academy_fagkhai_lesson.html"
+     style="--accent:#534AB7; --accent-bg:#EEEDFE;">
+    <div class="lesson-card-inner">
+      <div class="lc-accent"></div>
+      <div class="lc-icon"><i class="ti ti-certificate"></i></div>
+      <div class="lc-info">
+        <div class="lc-title">ฝากขาย (Listing Agreement)</div>
+        <div class="lc-sub">นายหน้ารับฝากขาย — สิทธิ์ หน้าที่ และค่าคอมมิชชั่น</div>
+      </div>
+      <div class="lc-right">
+        <span class="lc-badge">Sale Module</span>
+        <i class="ti ti-chevron-right lc-arrow"></i>
+      </div>
+    </div>
+  </a>
+
+  <a class="lesson-card" href="baan_academy_khaifahk_lesson.html"
+     style="--accent:#7A1F1F; --accent-bg:#FCEBEB;">
+    <div class="lesson-card-inner">
+      <div class="lc-accent"></div>
+      <div class="lc-icon"><i class="ti ti-arrows-left-right"></i></div>
+      <div class="lc-info">
+        <div class="lc-title">ขายฝาก (Sale with Right of Redemption)</div>
+        <div class="lc-sub">สัญญาการเงินที่นายหน้าต้องเตือนลูกค้าให้ดี</div>
+      </div>
+      <div class="lc-right">
+        <span class="lc-badge">Sale Module</span>
+        <i class="ti ti-chevron-right lc-arrow"></i>
+      </div>
+    </div>
+  </a>
+
+  <a class="lesson-card" href="baan_academy_seng_lesson.html"
+     style="--accent:#534AB7; --accent-bg:#EEEDFE;">
+    <div class="lesson-card-inner">
+      <div class="lc-accent"></div>
+      <div class="lc-icon"><i class="ti ti-building-store"></i></div>
+      <div class="lc-info">
+        <div class="lc-title">เซ้ง (Business / Leasehold Transfer)</div>
+        <div class="lc-sub">การโอนสิทธิ์เช่าหรือกิจการ — นายหน้าต้องรู้อะไรบ้าง</div>
+      </div>
+      <div class="lc-right">
+        <span class="lc-badge">Sale Module</span>
+        <i class="ti ti-chevron-right lc-arrow"></i>
+      </div>
+    </div>
+  </a>
+
+  <a class="lesson-card" href="baan_academy_leasehold_lesson.html"
+     style="--accent:#1B7A4A; --accent-bg:#E1F5EE;">
+    <div class="lesson-card-inner">
+      <div class="lc-accent"></div>
+      <div class="lc-icon"><i class="ti ti-clock"></i></div>
+      <div class="lc-info">
+        <div class="lc-title">Leasehold Transfer — โอนสิทธิ์เช่าระยะยาว</div>
+        <div class="lc-sub">การซื้อขายสิทธิ์เช่า 30 ปีในอสังหาฯ ไทย</div>
+      </div>
+      <div class="lc-right">
+        <span class="lc-badge">Sale Module</span>
+        <i class="ti ti-chevron-right lc-arrow"></i>
+      </div>
+    </div>
+  </a>
+
+  <!-- FINANCE MODULE -->
+  <div class="section-row">
+    <span class="section-label">หมวดการเงิน — Finance & Tax</span>
+    <div class="section-line"></div>
+    <span class="section-count">2 บทเรียน</span>
+  </div>
+
+  <a class="lesson-card" href="baan_academy_mortgage_lesson.html"
+     style="--accent:#185FA5; --accent-bg:#E6F1FB;">
+    <div class="lesson-card-inner">
+      <div class="lc-accent"></div>
+      <div class="lc-icon"><i class="ti ti-home-dollar"></i></div>
+      <div class="lc-info">
+        <div class="lc-title">จำนอง (Mortgage) คืออะไร?</div>
+        <div class="lc-sub">นายหน้าต้องรู้ก่อนพาลูกค้าขอสินเชื่อ · คำนวณวงเงินกู้</div>
+      </div>
+      <div class="lc-right">
+        <span class="lc-badge">Finance</span>
+        <i class="ti ti-chevron-right lc-arrow"></i>
+      </div>
+    </div>
+  </a>
+
+  <a class="lesson-card" href="thailand_transfer_tax_thai.html"
+     style="--accent:#1B7A4A; --accent-bg:#E1F5EE;">
+    <div class="lesson-card-inner">
+      <div class="lc-accent"></div>
+      <div class="lc-icon"><i class="ti ti-receipt-tax"></i></div>
+      <div class="lc-info">
+        <div class="lc-title">ภาษีและค่าธรรมเนียมการโอน</div>
+        <div class="lc-sub">อากรแสตมป์ · ภาษีธุรกิจเฉพาะ · ค่าจดทะเบียน</div>
+      </div>
+      <div class="lc-right">
+        <span class="lc-badge">Tax & Legal</span>
+        <i class="ti ti-chevron-right lc-arrow"></i>
+      </div>
+    </div>
+  </a>
+
+  <!-- PRACTICE -->
+  <div class="section-row">
+    <span class="section-label">แบบฝึกหัด — Practice</span>
+    <div class="section-line"></div>
+    <span class="section-count">1 Quiz</span>
+  </div>
+
+  <a class="lesson-card quiz-card" href="scenario_tenant_negotiate_rent_quiz.html">
+    <div class="lesson-card-inner">
+      <div class="lc-accent"></div>
+      <div class="lc-icon"><i class="ti ti-messages"></i></div>
+      <div class="lc-info">
+        <div class="lc-title">Scenario: ผู้เช่าขอต่อรองค่าเช่า</div>
+        <div class="lc-sub">จำลองสถานการณ์จริง — ฝึกเจรจาและรับมือลูกค้า</div>
+      </div>
+      <div class="lc-right">
+        <span class="lc-badge">Quiz</span>
+        <i class="ti ti-chevron-right lc-arrow"></i>
+      </div>
+    </div>
+  </a>
+
+  <!-- Info bar -->
+  <div class="info-bar">
+    <div class="info-bar-icon"><i class="ti ti-info-circle"></i></div>
+    <div class="info-bar-text">
+      <div class="info-bar-title">เนื้อหาถูกออกแบบสำหรับนายหน้ามือใหม่และมืออาชีพ</div>
+      <div class="info-bar-sub">ทุกบทเรียนมี scenario จำลอง แบบทดสอบ และตัวอย่างเอกสารจริง เรียนได้ทุกที่ทุกเวลา</div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  Baan Academy · หลักสูตรนายหน้าอสังหาริมทรัพย์มืออาชีพ
+</footer>
+
+</body>
+</html>
