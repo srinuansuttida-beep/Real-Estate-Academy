@@ -1,0 +1,352 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.app{font-family:var(--font-sans);color:var(--color-text-primary);padding:1rem 0}
+.lesson-header{background:#185FA5;border-radius:var(--border-radius-lg);padding:16px 20px;margin-bottom:1rem;display:flex;align-items:center;justify-content:space-between}
+.lesson-header-left .module{font-size:11px;color:#85B7EB;margin-bottom:4px}
+.lesson-header-left .title{font-size:17px;font-weight:500;color:#fff}
+.lesson-header-left .sub{font-size:12px;color:#B5D4F4;margin-top:3px}
+.badge-sale{background:#E6F1FB;color:#0C447C;font-size:11px;padding:3px 10px;border-radius:var(--border-radius-md);font-weight:500}
+.tab-row{display:flex;gap:6px;margin-bottom:1rem;flex-wrap:wrap}
+.tab{padding:7px 14px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);font-size:13px;cursor:pointer;background:var(--color-background-primary);color:var(--color-text-secondary)}
+.tab.active{background:#185FA5;color:#fff;border-color:#185FA5}
+.tab:hover:not(.active){background:var(--color-background-secondary)}
+.section{display:none}
+.section.show{display:block}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:16px;margin-bottom:10px}
+.card-title{font-size:14px;font-weight:500;margin-bottom:10px;color:var(--color-text-primary)}
+.def-row{display:flex;gap:12px;margin-bottom:8px;align-items:flex-start}
+.def-icon{width:36px;height:36px;border-radius:var(--border-radius-md);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px}
+.def-icon.blue{background:#E6F1FB}
+.def-icon.amber{background:#FAEEDA}
+.def-icon.red{background:#FCEBEB}
+.def-icon.teal{background:#E1F5EE}
+.def-body .def-term{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.def-body .def-desc{font-size:12.5px;color:var(--color-text-secondary);line-height:1.6;margin-top:2px}
+.flow-wrap{display:flex;align-items:center;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.flow-box{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:8px 12px;font-size:12px;text-align:center;flex:1;min-width:80px}
+.flow-box .fb-num{font-size:11px;color:var(--color-text-secondary);margin-bottom:3px}
+.flow-box .fb-label{font-size:12.5px;font-weight:500;color:var(--color-text-primary);line-height:1.4}
+.flow-arrow{color:var(--color-text-secondary);font-size:16px;flex-shrink:0}
+.warn-box{background:#FAEEDA;border:0.5px solid #EF9F27;border-radius:var(--border-radius-md);padding:10px 14px;font-size:12.5px;color:#412402;margin-bottom:10px;line-height:1.6}
+.warn-box strong{font-weight:500}
+.info-box{background:#E6F1FB;border:0.5px solid #85B7EB;border-radius:var(--border-radius-md);padding:10px 14px;font-size:12.5px;color:#042C53;margin-bottom:10px;line-height:1.6}
+.info-box strong{font-weight:500}
+.good-box{background:#E1F5EE;border:0.5px solid #5DCAA5;border-radius:var(--border-radius-md);padding:10px 14px;font-size:12.5px;color:#04342C;margin-bottom:10px;line-height:1.6}
+.good-box strong{font-weight:500}
+.calc-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.calc-label{font-size:13px;color:var(--color-text-secondary);min-width:120px}
+.calc-input{border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:6px 10px;font-size:13px;width:140px;background:var(--color-background-primary);color:var(--color-text-primary)}
+.calc-unit{font-size:12px;color:var(--color-text-secondary)}
+.result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:14px}
+.result-box{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px;text-align:center}
+.result-label{font-size:11px;color:var(--color-text-secondary);margin-bottom:6px}
+.result-val{font-size:18px;font-weight:500;color:var(--color-text-primary)}
+.result-val.highlight{color:#185FA5}
+.calc-btn{padding:8px 20px;border-radius:var(--border-radius-md);border:0.5px solid #185FA5;background:#E6F1FB;color:#0C447C;font-size:13px;font-weight:500;cursor:pointer;margin-top:6px}
+.calc-btn:hover{background:#B5D4F4}
+.scene-bg{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);overflow:hidden;border:0.5px solid var(--color-border-tertiary);margin-bottom:10px}
+.scene-top{background:#185FA5;padding:9px 14px;display:flex;justify-content:space-between;align-items:center}
+.scene-top span{color:#B5D4F4;font-size:12px;font-weight:500}
+.scene-ep{background:#0C447C;color:#85B7EB;font-size:11px;padding:2px 8px;border-radius:var(--border-radius-md)}
+.stage{height:160px;position:relative;background:#f0f6fb;overflow:hidden;border-bottom:0.5px solid var(--color-border-tertiary)}
+.s-floor{position:absolute;bottom:0;left:0;right:0;height:36px;background:#d4c9a8;border-top:2px solid #b8a87a}
+.s-desk{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);width:120px;height:18px;background:#b8a87a;border-radius:3px}
+.char2{position:absolute;bottom:54px;display:flex;flex-direction:column;align-items:center}
+.char2-left{left:60px}
+.char2-right{right:60px}
+.char2-head{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;margin-bottom:2px}
+.char2-body{width:30px;height:42px;border-radius:14px 14px 6px 6px}
+.char2-name{font-size:10px;color:var(--color-text-secondary);margin-top:3px}
+.bub2{position:absolute;background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:8px;padding:7px 10px;font-size:11.5px;max-width:150px;line-height:1.5;color:var(--color-text-primary);opacity:0;transition:opacity 0.3s;pointer-events:none}
+.bub2.bl{bottom:110px;left:90px}
+.bub2.br{bottom:110px;right:90px;text-align:right}
+.bub2.show{opacity:1}
+.bub2.bl::after,.bub2.br::after{content:'';position:absolute;bottom:-6px;width:8px;height:8px;background:var(--color-background-primary);border-right:0.5px solid var(--color-border-secondary);border-bottom:0.5px solid var(--color-border-secondary);transform:rotate(45deg)}
+.bub2.bl::after{left:12px}
+.bub2.br::after{right:12px}
+.sub2{background:#111;color:#fff;padding:8px 14px;font-size:12.5px;min-height:38px;text-align:center;line-height:1.5}
+.sub2 .spk{color:#85B7EB;font-weight:500;margin-right:4px}
+.sub2 .spk.buyer{color:#FAC775}
+.s-ctrl{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--color-background-primary);border-top:0.5px solid var(--color-border-tertiary)}
+.s-play{width:32px;height:32px;border-radius:50%;border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;flex-shrink:0}
+.s-play:hover{background:var(--color-background-secondary)}
+.s-prog{flex:1;height:4px;background:var(--color-background-secondary);border-radius:2px}
+.s-fill{height:4px;background:#185FA5;border-radius:2px;width:0%;transition:width 0.2s}
+.s-time{font-size:11px;color:var(--color-text-secondary);min-width:32px;text-align:right}
+.tip2{padding:10px 14px;border-top:0.5px solid var(--color-border-tertiary);background:var(--color-background-primary)}
+.tip2-lbl{font-size:11px;color:#185FA5;font-weight:500;margin-bottom:3px}
+.tip2-txt{font-size:12px;color:var(--color-text-secondary);line-height:1.6}
+.q-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px;margin-bottom:10px}
+.q-num{font-size:11px;color:var(--color-text-secondary);margin-bottom:5px}
+.q-text{font-size:13.5px;font-weight:500;margin-bottom:10px;line-height:1.5}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{text-align:left;padding:9px 12px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);font-size:12.5px;color:var(--color-text-primary);cursor:pointer;line-height:1.5}
+.opt:hover:not(:disabled){background:var(--color-background-secondary)}
+.opt.correct{background:#E1F5EE;border-color:#1D9E75;color:#04342C}
+.opt.wrong{background:#FCEBEB;border-color:#E24B4A;color:#501313}
+.fb2{margin-top:8px;padding:8px 10px;border-radius:var(--border-radius-md);font-size:12px;line-height:1.5}
+.fb2.ok{background:#E1F5EE;color:#04342C}
+.fb2.no{background:#FCEBEB;color:#501313}
+.next2{display:block;width:100%;padding:9px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);font-size:13px;font-weight:500;color:var(--color-text-primary);cursor:pointer;margin-top:8px;text-align:center}
+.next2:hover{background:var(--color-background-secondary)}
+.score-wrap{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:20px;text-align:center;margin-top:1rem}
+.score-big{font-size:40px;font-weight:500;color:var(--color-text-primary);margin:8px 0}
+.score-msg2{font-size:13.5px;color:var(--color-text-secondary);margin-top:8px}
+.retry2{display:inline-block;padding:9px 20px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);font-size:13px;font-weight:500;color:var(--color-text-primary);cursor:pointer;margin-top:12px}
+.char2.talking{animation:bob2 0.5s ease-in-out infinite alternate}
+@keyframes bob2{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+</style>
+
+<h2 class="sr-only">บทเรียน Baan Academy: จำนอง — หมวดการขาย พร้อม scenario จำลองและแบบทดสอบ</h2>
+
+<div class="app">
+
+<div class="lesson-header">
+  <div class="lesson-header-left">
+    <div class="module">Baan Academy · หมวดการขาย</div>
+    <div class="title">จำนอง (Mortgage) คืออะไร?</div>
+    <div class="sub">นายหน้าต้องรู้ก่อนพาลูกค้าขอสินเชื่อ</div>
+  </div>
+  <span class="badge-sale">Sale Module</span>
+</div>
+
+<div class="tab-row">
+  <button class="tab active" onclick="showTab('theory')"><i class="ti ti-book" aria-hidden="true"></i> ทฤษฎี</button>
+  <button class="tab" onclick="showTab('flow')"><i class="ti ti-route" aria-hidden="true"></i> ขั้นตอน</button>
+  <button class="tab" onclick="showTab('calc')"><i class="ti ti-calculator" aria-hidden="true"></i> คำนวณ</button>
+  <button class="tab" onclick="showTab('scene')"><i class="ti ti-player-play" aria-hidden="true"></i> Scenario</button>
+  <button class="tab" onclick="showTab('quiz')"><i class="ti ti-pencil" aria-hidden="true"></i> Quiz</button>
+</div>
+
+<div id="tab-theory" class="section show">
+  <div class="card">
+    <div class="card-title">จำนองคืออะไร?</div>
+    <div class="def-row">
+      <div class="def-icon blue"><i class="ti ti-home" style="color:#0C447C;font-size:18px" aria-hidden="true"></i></div>
+      <div class="def-body">
+        <div class="def-term">จำนอง (Mortgage)</div>
+        <div class="def-desc">การนำอสังหาริมทรัพย์เป็นหลักประกันกู้เงินจากธนาคาร โดยที่ดิน/บ้านยังอยู่ในชื่อผู้กู้ แต่ธนาคารมีสิทธิ์ยึดได้หากผิดนัดชำระ</div>
+      </div>
+    </div>
+    <div class="def-row">
+      <div class="def-icon amber"><i class="ti ti-building-bank" style="color:#633806;font-size:18px" aria-hidden="true"></i></div>
+      <div class="def-body">
+        <div class="def-term">ผู้จำนอง vs ผู้รับจำนอง</div>
+        <div class="def-desc">ผู้จำนอง = เจ้าของบ้าน/ผู้กู้ · ผู้รับจำนอง = ธนาคาร/เจ้าหนี้ ทั้งคู่ต้องไปจดทะเบียนที่กรมที่ดินพร้อมกัน</div>
+      </div>
+    </div>
+    <div class="def-row">
+      <div class="def-icon teal"><i class="ti ti-file-certificate" style="color:#085041;font-size:18px" aria-hidden="true"></i></div>
+      <div class="def-body">
+        <div class="def-term">LTV (Loan-to-Value)</div>
+        <div class="def-desc">อัตราส่วนวงเงินกู้ต่อราคาประเมิน เช่น LTV 80% หมายถึงธนาคารปล่อยกู้ได้สูงสุด 80% ของราคาประเมิน ผู้ซื้อต้องมีเงินดาวน์อย่างน้อย 20%</div>
+      </div>
+    </div>
+    <div class="def-row">
+      <div class="def-icon red"><i class="ti ti-alert-triangle" style="color:#791F1F;font-size:18px" aria-hidden="true"></i></div>
+      <div class="def-body">
+        <div class="def-term">จำนองติดอยู่กับโฉนด</div>
+        <div class="def-desc">ถ้าบ้านที่ขายติดจำนองอยู่ ต้องปลดจำนองก่อนโอนกรรมสิทธิ์ นายหน้าต้องตรวจโฉนดทุกครั้งว่ามีภาระผูกพันหรือไม่</div>
+      </div>
+    </div>
+  </div>
+  <div class="warn-box"><strong>นายหน้าต้องรู้:</strong> จำนอง ≠ ขายฝาก — จำนองเจ้าของยังถือกรรมสิทธิ์ แต่ขายฝากกรรมสิทธิ์โอนให้ผู้รับซื้อฝากทันที ต่างกันมากในด้านสิทธิ์และความเสี่ยง</div>
+  <div class="info-box"><strong>ประเภทจำนองที่พบบ่อยในไทย:</strong><br>· จำนองแบบลดต้นลดดอก — ผ่อนต้น+ดอกทุกงวด วงเงินลดลงเรื่อยๆ<br>· จำนองอัตราดอกเบี้ยคงที่ช่วงแรก (Fixed 3 ปี) แล้วลอยตัวตาม MRR/MLR<br>· รีไฟแนนซ์ — โอนจำนองไปธนาคารใหม่ที่ดอกเบี้ยถูกกว่า</div>
+</div>
+
+<div id="tab-flow" class="section">
+  <div class="card">
+    <div class="card-title">ขั้นตอนขอสินเชื่อจำนอง — มุมมองนายหน้า</div>
+    <div class="flow-wrap">
+      <div class="flow-box"><div class="fb-num">1</div><div class="fb-label">Pre-qualify ลูกค้า</div></div>
+      <div class="flow-arrow">›</div>
+      <div class="flow-box"><div class="fb-num">2</div><div class="fb-label">เตรียมเอกสาร</div></div>
+      <div class="flow-arrow">›</div>
+      <div class="flow-box"><div class="fb-num">3</div><div class="fb-label">ยื่นกู้ธนาคาร</div></div>
+      <div class="flow-arrow">›</div>
+      <div class="flow-box"><div class="fb-num">4</div><div class="fb-label">ธนาคารประเมิน</div></div>
+    </div>
+    <div class="flow-wrap">
+      <div class="flow-box"><div class="fb-num">5</div><div class="fb-label">อนุมัติ / ปฏิเสธ</div></div>
+      <div class="flow-arrow">›</div>
+      <div class="flow-box"><div class="fb-num">6</div><div class="fb-label">นัดจดจำนอง</div></div>
+      <div class="flow-arrow">›</div>
+      <div class="flow-box"><div class="fb-num">7</div><div class="fb-label">โอนกรรมสิทธิ์</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">เอกสารที่ผู้กู้ต้องเตรียม</div>
+    <div class="def-row">
+      <div class="def-icon blue"><i class="ti ti-user" style="color:#0C447C" aria-hidden="true"></i></div>
+      <div class="def-body"><div class="def-term">บุคคลทั่วไป</div><div class="def-desc">บัตรประชาชน · ทะเบียนบ้าน · สลิปเงินเดือน 3 เดือน · Statement ธนาคาร 6 เดือน · หนังสือรับรองเงินเดือน</div></div>
+    </div>
+    <div class="def-row">
+      <div class="def-icon amber"><i class="ti ti-briefcase" style="color:#633806" aria-hidden="true"></i></div>
+      <div class="def-body"><div class="def-term">เจ้าของกิจการ</div><div class="def-desc">หนังสือรับรองบริษัท (DBD) · งบการเงิน 2 ปี · Statement ธุรกิจ 12 เดือน · ทะเบียนการค้า</div></div>
+    </div>
+    <div class="def-row">
+      <div class="def-icon teal"><i class="ti ti-home" style="color:#085041" aria-hidden="true"></i></div>
+      <div class="def-body"><div class="def-term">เอกสารทรัพย์</div><div class="def-desc">สำเนาโฉนด · ใบอนุญาตก่อสร้าง (ถ้ามี) · สัญญาจะซื้อจะขาย</div></div>
+    </div>
+  </div>
+  <div class="good-box"><strong>เทคนิคนายหน้ามือโปร:</strong> Pre-qualify ลูกค้าก่อนเสมอ — ถามรายได้ ภาระหนี้เดิม และเครดิตบูโรก่อนพาดูบ้าน จะได้ไม่เสียเวลาทั้งสองฝ่าย</div>
+</div>
+
+<div id="tab-calc" class="section">
+  <div class="card">
+    <div class="card-title"><i class="ti ti-calculator" style="font-size:16px;vertical-align:-2px;margin-right:6px" aria-hidden="true"></i>คำนวณวงเงินกู้และผ่อนต่อเดือน</div>
+    <div class="calc-row">
+      <span class="calc-label">ราคาบ้าน/คอนโด</span>
+      <input class="calc-input" type="number" id="c-price" value="3000000" step="100000">
+      <span class="calc-unit">บาท</span>
+    </div>
+    <div class="calc-row">
+      <span class="calc-label">LTV (%)</span>
+      <input class="calc-input" type="number" id="c-ltv" value="80" min="50" max="100">
+      <span class="calc-unit">% (ปกติ 80–90%)</span>
+    </div>
+    <div class="calc-row">
+      <span class="calc-label">ดอกเบี้ย (%/ปี)</span>
+      <input class="calc-input" type="number" id="c-rate" value="6.5" step="0.1">
+      <span class="calc-unit">% (เฉลี่ยปี 2567)</span>
+    </div>
+    <div class="calc-row">
+      <span class="calc-label">ระยะเวลากู้</span>
+      <input class="calc-input" type="number" id="c-years" value="30" min="5" max="40">
+      <span class="calc-unit">ปี (สูงสุด 30–40 ปี)</span>
+    </div>
+    <button class="calc-btn" onclick="calcMortgage()">คำนวณ</button>
+    <div class="result-grid" id="calc-result"></div>
+  </div>
+  <div class="info-box"><strong>หมายเหตุ:</strong> ตัวเลขนี้เป็นการประมาณเบื้องต้น ธนาคารแต่ละแห่งมีเกณฑ์และดอกเบี้ยต่างกัน ควรให้ลูกค้ายื่นกู้หลายธนาคารเพื่อเปรียบเทียบค่ะ</div>
+</div>
+
+<div id="tab-scene" class="section">
+  <div class="scene-bg">
+    <div class="scene-top"><span class="scene-ep">SCENARIO</span><span>ลูกค้าถามเรื่องจำนองก่อนตัดสินใจซื้อ</span></div>
+    <div class="stage">
+      <div class="s-floor"></div>
+      <div class="s-desk"></div>
+      <div class="char2 char2-left" id="sc-buyer">
+        <div class="char2-head" style="background:#FAC775;color:#412402">ซื้อ</div>
+        <div class="char2-body" style="background:#BA7517"></div>
+        <div class="char2-name">สมศรี (ผู้ซื้อ)</div>
+      </div>
+      <div class="char2 char2-right" id="sc-agent">
+        <div class="char2-head" style="background:#85B7EB;color:#042C53">นน.</div>
+        <div class="char2-body" style="background:#185FA5"></div>
+        <div class="char2-name">ส้ม (นายหน้า)</div>
+      </div>
+      <div class="bub2 bl" id="bub-buyer"></div>
+      <div class="bub2 br" id="bub-agent"></div>
+    </div>
+    <div class="sub2" id="sc-sub"><span style="color:#85B7EB;font-size:12px">กด ▶ เพื่อดู scenario</span></div>
+    <div class="s-ctrl">
+      <button class="s-play" id="sc-play" onclick="scToggle()" aria-label="เล่น/หยุด">▶</button>
+      <div class="s-prog"><div class="s-fill" id="sc-fill"></div></div>
+      <span class="s-time" id="sc-time">0:00</span>
+    </div>
+    <div class="tip2">
+      <div class="tip2-lbl" id="sc-tip-lbl">เทคนิค</div>
+      <div class="tip2-txt" id="sc-tip-txt">กดเล่นเพื่อดูเทคนิคนายหน้า</div>
+    </div>
+  </div>
+</div>
+
+<div id="tab-quiz" class="section">
+  <div id="quiz-wrap"></div>
+  <div id="quiz-score" style="display:none"></div>
+</div>
+
+</div>
+
+<script>
+function showTab(t){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('show'));
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+t).classList.add('show');
+  event.currentTarget.classList.add('active');
+  if(t==='quiz'&&!quizInit){initQuiz();}
+}
+
+function calcMortgage(){
+  const price=parseFloat(document.getElementById('c-price').value)||0;
+  const ltv=parseFloat(document.getElementById('c-ltv').value)||80;
+  const rate=parseFloat(document.getElementById('c-rate').value)||6.5;
+  const yrs=parseFloat(document.getElementById('c-years').value)||30;
+  const loan=price*ltv/100;
+  const down=price-loan;
+  const r=rate/100/12;
+  const n=yrs*12;
+  const monthly=loan*(r*Math.pow(1+r,n))/(Math.pow(1+r,n)-1);
+  const total=monthly*n;
+  const interest=total-loan;
+  const fmt=v=>Math.round(v).toLocaleString('th-TH');
+  document.getElementById('calc-result').innerHTML=`
+    <div class="result-box"><div class="result-label">วงเงินกู้สูงสุด</div><div class="result-val highlight">${fmt(loan)} บ.</div></div>
+    <div class="result-box"><div class="result-label">เงินดาวน์ขั้นต่ำ</div><div class="result-val">${fmt(down)} บ.</div></div>
+    <div class="result-box"><div class="result-label">ผ่อนต่อเดือน</div><div class="result-val highlight">${fmt(monthly)} บ.</div></div>
+    <div class="result-box"><div class="result-label">ดอกเบี้ยรวม</div><div class="result-val">${fmt(interest)} บ.</div></div>
+  `;
+}
+calcMortgage();
+
+const scLines=[
+  {who:'b',b:'ถ้าซื้อบ้าน 3 ล้าน\nต้องมีเงินเท่าไหร่คะ?',sub:'สมศรี: ถ้าซื้อบ้าน 3 ล้าน ต้องมีเงินเท่าไหร่คะ?',tip:'การ pre-qualify: ตอบคำถามการเงินก่อนเสมอ ช่วยวางแผนให้ลูกค้าได้',dur:3200},
+  {who:'a',b:'ธนาคารปล่อยกู้ 80%\nดาวน์ขั้นต่ำ 600,000 บ.',sub:'ส้ม: ธนาคารปล่อยกู้ 80% ดาวน์ขั้นต่ำ 600,000 บ.',tip:'อธิบาย LTV ให้เข้าใจง่าย — ไม่ต้องใช้ศัพท์เทคนิค',dur:3200},
+  {who:'b',b:'ผ่อนต่อเดือน\nประมาณเท่าไหร่คะ?',sub:'สมศรี: ผ่อนต่อเดือนประมาณเท่าไหร่คะ?',tip:'ลูกค้าคิดถึง cash flow รายเดือน — ตอบให้ตรงจุด',dur:3000},
+  {who:'a',b:'กู้ 2.4 ล้าน 30 ปี\nผ่อนราว 15,200 บ./เดือน',sub:'ส้ม: กู้ 2.4 ล้าน 30 ปี ผ่อนราว 15,200 บ./เดือน',tip:'ให้ตัวเลขคร่าวๆ ได้เลย แต่บอกว่าขึ้นอยู่กับดอกเบี้ยของแต่ละธนาคาร',dur:3400},
+  {who:'b',b:'บ้านนี้ติดจำนอง\nอยู่ไหมคะ?',sub:'สมศรี: บ้านนี้ติดจำนองอยู่ไหมคะ?',tip:'คำถามสำคัญ! นายหน้าต้องตรวจโฉนดก่อนตอบ',dur:3000},
+  {who:'a',b:'หนูตรวจโฉนดแล้วค่ะ\nติดจำนองธนาคารไทย เจ้าของปลดก่อนโอนค่ะ',sub:'ส้ม: หนูตรวจโฉนดแล้วค่ะ ติดจำนอง แต่เจ้าของจะปลดก่อนโอนค่ะ',tip:'มืออาชีพตรวจโฉนดก่อนเสมอ และพร้อมตอบคำถามนี้ได้ทันที',dur:3600},
+];
+let scPlay=false,scEl=0,scTimer=null,scCur=0,scDur=scLines.reduce((a,l)=>a+l.dur,0);
+
+function scToggle(){
+  if(scPlay){clearInterval(scTimer);scPlay=false;document.getElementById('sc-play').textContent='▶';document.getElementById('sc-agent').classList.remove('talking');document.getElementById('sc-buyer').classList.remove('talking');}
+  else{if(scEl>=scDur)scEl=0;scPlay=true;document.getElementById('sc-play').textContent='⏸';scTimer=setInterval(scTick,100);scShowLine();}
+}
+function scShowLine(){
+  let acc=0;
+  for(let i=0;i<scLines.length;i++){acc+=scLines[i].dur;if(scEl<acc){if(i!==scCur){scCur=i;const l=scLines[i];const bb=document.getElementById('bub-buyer');const ba=document.getElementById('bub-agent');const cb=document.getElementById('sc-buyer');const ca=document.getElementById('sc-agent');bb.classList.remove('show');ba.classList.remove('show');cb.classList.remove('talking');ca.classList.remove('talking');if(l.who==='b'){bb.innerHTML=l.b.replace('\n','<br>');bb.classList.add('show');cb.classList.add('talking');document.getElementById('sc-sub').innerHTML=`<span class="spk buyer">สมศรี</span>${l.sub.replace('สมศรี: ','')}`;} else{ba.innerHTML=l.b.replace('\n','<br>');ba.classList.add('show');ca.classList.add('talking');document.getElementById('sc-sub').innerHTML=`<span class="spk">ส้ม</span>${l.sub.replace('ส้ม: ','')}`;} document.getElementById('sc-tip-txt').textContent=l.tip;}break;}}
+}
+function scTick(){
+  scEl+=100;
+  const pct=Math.min(scEl/scDur*100,100);
+  document.getElementById('sc-fill').style.width=pct+'%';
+  const s=Math.floor(scEl/1000);
+  document.getElementById('sc-time').textContent=Math.floor(s/60)+':'+(s%60<10?'0':'')+s%60;
+  scShowLine();
+  if(scEl>=scDur){clearInterval(scTimer);scPlay=false;document.getElementById('sc-play').textContent='▶';document.getElementById('sc-agent').classList.remove('talking');document.getElementById('sc-buyer').classList.remove('talking');}
+}
+
+const qs=[
+  {q:'จำนองต่างจากขายฝากอย่างไร?',opts:['จำนองโอนกรรมสิทธิ์ให้ธนาคาร ขายฝากเจ้าของยังถือสิทธิ์','จำนองเจ้าของยังถือกรรมสิทธิ์ ขายฝากโอนให้ผู้รับซื้อฝากทันที','ทั้งคู่เหมือนกัน แค่ชื่อต่างกัน','จำนองดอกเบี้ยสูงกว่าขายฝากเสมอ'],ans:1,ok:'ถูกต้องค่ะ! จำนองเจ้าของยังถือกรรมสิทธิ์ แต่ขายฝากกรรมสิทธิ์โอนไปทันที ต่างกันมากในด้านสิทธิ์',no:'ยังไม่ใช่ค่ะ จำนอง = ยังถือกรรมสิทธิ์ ขายฝาก = โอนกรรมสิทธิ์ทันที'},
+  {q:'LTV 80% หมายความว่าอะไร?',opts:['ผ่อนชำระไปแล้ว 80% ของวงเงิน','ธนาคารปล่อยกู้ได้สูงสุด 80% ของราคาประเมิน','ดอกเบี้ยคิดที่ 80% ของ MLR','ต้องมีเงินดาวน์ 80%'],ans:1,ok:'ถูกต้องค่ะ! LTV 80% = กู้ได้ 80% เงินดาวน์ขั้นต่ำ 20% ของราคาประเมิน',no:'ยังไม่ใช่ค่ะ LTV ย่อมาจาก Loan-to-Value = อัตราส่วนวงเงินกู้ต่อราคาประเมิน'},
+  {q:'บ้านราคา 5 ล้าน LTV 80% ดาวน์ขั้นต่ำเท่าไหร่?',opts:['500,000 บาท','800,000 บาท','1,000,000 บาท','1,500,000 บาท'],ans:2,ok:'ถูกต้องค่ะ! 5,000,000 × 20% = 1,000,000 บาท (ดาวน์ขั้นต่ำ)',no:'ยังไม่ใช่ค่ะ LTV 80% = กู้ได้ 4 ล้าน เงินดาวน์ที่เหลือคือ 1,000,000 บาท'},
+  {q:'นายหน้าพบว่าบ้านที่จะขายติดจำนองอยู่ ควรทำอย่างไร?',opts:['ซ่อนข้อมูลนี้ไว้ก่อน ค่อยบอกวันโอน','แจ้งผู้ซื้อทันทีและระบุในสัญญาว่าเจ้าของต้องปลดจำนองก่อนโอน','บอกให้ผู้ซื้อคุยกับธนาคารของเจ้าของเอง','ยกเลิกดีลทันที เพราะขายไม่ได้'],ans:1,ok:'ถูกต้องค่ะ! ความโปร่งใสคือหัวใจของนายหน้ามืออาชีพ ต้องแจ้งและระบุในสัญญาให้ชัดเจน',no:'ยังไม่ใช่ค่ะ การซ่อนข้อมูลผิดจรรยาบรรณและอาจผิดกฎหมาย นายหน้าต้องแจ้งทันที'},
+  {q:'เอกสารที่ผู้กู้บุคคลทั่วไปต้องเตรียมขอสินเชื่อคือข้อใด?',opts:['บัตรประชาชน สลิปเงินเดือน Statement 6 เดือน','งบการเงินบริษัท 2 ปี และทะเบียนการค้า','เฉพาะสำเนาโฉนดและสัญญาจะซื้อจะขาย','ใบอนุญาตประกอบกิจการและ DBD'],ans:0,ok:'ถูกต้องค่ะ! บุคคลทั่วไปใช้ บัตรประชาชน + สลิปเงินเดือน + Statement ธนาคาร 6 เดือน เป็นหลัก',no:'ยังไม่ใช่ค่ะ เอกสารนั้นเป็นของเจ้าของกิจการ บุคคลทั่วไปใช้สลิปเงินเดือนและ Statement ธนาคารค่ะ'},
+];
+let qCur=0,qScore=0,qAns=[],quizInit=false;
+
+function initQuiz(){
+  quizInit=true;
+  renderQ();
+}
+function renderQ(){
+  const w=document.getElementById('quiz-wrap');
+  if(qCur>=qs.length){w.innerHTML='';showScore();return;}
+  const q=qs[qCur];const done=qAns[qCur]!==undefined;
+  w.innerHTML=`<div class="q-card"><div class="q-num">ข้อ ${qCur+1} / ${qs.length}</div><div class="q-text">${q.q}</div><div class="opts">${q.opts.map((o,i)=>`<button class="opt${done?(i===q.ans?' correct':i===qAns[qCur]?' wrong':''):''}" onclick="ansQ(${i})" ${done?'disabled':''}>${String.fromCharCode(65+i)}. ${o}</button>`).join('')}</div>${done?`<div class="fb2 ${qAns[qCur]===q.ans?'ok':'no'}">${qAns[qCur]===q.ans?q.ok:q.no}</div>`:''}</div>${done?`<button class="next2" onclick="nextQ()">${qCur<qs.length-1?'ข้อถัดไป →':'ดูผลคะแนน →'}</button>`:''}`;
+}
+function ansQ(i){if(qAns[qCur]!==undefined)return;qAns[qCur]=i;if(i===qs[qCur].ans)qScore++;renderQ();}
+function nextQ(){qCur++;renderQ();}
+function showScore(){
+  document.getElementById('quiz-score').style.display='block';
+  const pct=Math.round(qScore/qs.length*100);
+  const msg=pct===100?'เยี่ยมมากค่ะ! เข้าใจเรื่องจำนองครบทุกข้อ':pct>=80?'เก่งมากค่ะ ทบทวนข้อที่พลาดอีกครั้งนะคะ':pct>=60?'ดีค่ะ แต่ควรทบทวนเรื่อง LTV และภาระจำนอง':'ลองอ่านทฤษฎีและ scenario อีกรอบแล้วทำใหม่นะคะ';
+  document.getElementById('quiz-score').innerHTML=`<div class="score-wrap"><div style="font-size:13px;color:var(--color-text-secondary)">คะแนน</div><div class="score-big">${qScore}/${qs.length}</div><div style="font-size:13px;color:var(--color-text-secondary)">${pct}%</div><div class="score-msg2">${msg}</div><button class="retry2" onclick="retryQ()">ทำใหม่</button><button class="retry2" style="margin-left:8px" onclick="sendPrompt('อธิบายเรื่องจำนองในบริบทการซื้อขายอสังหาฯ ไทยเพิ่มเติมค่ะ ↗')">เรียนเพิ่ม ↗</button></div>`;
+}
+function retryQ(){qCur=0;qScore=0;qAns=[];document.getElementById('quiz-score').style.display='none';renderQ();}
+</script>

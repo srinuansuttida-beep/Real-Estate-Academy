@@ -1,0 +1,312 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.app{font-family:var(--font-sans);color:var(--color-text-primary);padding:1rem 0}
+.lh{background:#854F0B;border-radius:var(--border-radius-lg);padding:16px 20px;margin-bottom:1rem;display:flex;align-items:center;justify-content:space-between}
+.lh-mod{font-size:11px;color:#EF9F27;margin-bottom:4px}
+.lh-title{font-size:17px;font-weight:500;color:#fff}
+.lh-sub{font-size:12px;color:#FAC775;margin-top:3px}
+.lh-badge{background:#FAEEDA;color:#633806;font-size:11px;padding:3px 10px;border-radius:var(--border-radius-md);font-weight:500}
+.tabs{display:flex;gap:6px;margin-bottom:1rem;flex-wrap:wrap}
+.tab{padding:7px 14px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);font-size:13px;cursor:pointer;background:var(--color-background-primary);color:var(--color-text-secondary)}
+.tab.on{background:#854F0B;color:#fff;border-color:#854F0B}
+.tab:hover:not(.on){background:var(--color-background-secondary)}
+.sec{display:none}.sec.show{display:block}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:16px;margin-bottom:10px}
+.ct{font-size:14px;font-weight:500;margin-bottom:12px}
+.dr{display:flex;gap:12px;margin-bottom:10px;align-items:flex-start}
+.di{width:36px;height:36px;border-radius:var(--border-radius-md);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.di.a{background:#FAEEDA}.di.p{background:#EEEDFE}.di.t{background:#E1F5EE}.di.r{background:#FCEBEB}
+.dt{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.dd{font-size:12.5px;color:var(--color-text-secondary);line-height:1.6;margin-top:2px}
+.warn{background:#FCEBEB;border:0.5px solid #F09595;border-radius:var(--border-radius-md);padding:10px 14px;font-size:12.5px;color:#501313;margin-bottom:10px;line-height:1.6}
+.warn strong{font-weight:500}
+.info{background:#FAEEDA;border:0.5px solid #EF9F27;border-radius:var(--border-radius-md);padding:10px 14px;font-size:12.5px;color:#412402;margin-bottom:10px;line-height:1.6}
+.info strong{font-weight:500}
+.good{background:#E1F5EE;border:0.5px solid #5DCAA5;border-radius:var(--border-radius-md);padding:10px 14px;font-size:12.5px;color:#04342C;margin-bottom:10px;line-height:1.6}
+.good strong{font-weight:500}
+.flow{display:flex;align-items:center;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.fb{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:8px 10px;font-size:12px;text-align:center;flex:1;min-width:80px}
+.fb .fn{font-size:11px;color:var(--color-text-secondary);margin-bottom:3px}
+.fb .fl{font-size:12.5px;font-weight:500;color:var(--color-text-primary);line-height:1.4}
+.fa{color:var(--color-text-secondary);font-size:16px;flex-shrink:0}
+.eg-box{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:14px;margin-bottom:10px}
+.eg-title{font-size:12px;color:var(--color-text-secondary);margin-bottom:8px;font-weight:500}
+.eg-row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;gap:8px}
+.eg-lbl{color:var(--color-text-secondary)}
+.eg-val{font-weight:500;color:var(--color-text-primary);text-align:right}
+.eg-divider{border:none;border-top:0.5px solid var(--color-border-tertiary);margin:8px 0}
+.eg-total{display:flex;justify-content:space-between;font-size:14px;font-weight:500}
+.eg-total-lbl{color:var(--color-text-primary)}
+.eg-total-val{color:#854F0B}
+.sbg{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);overflow:hidden;border:0.5px solid var(--color-border-tertiary);margin-bottom:10px}
+.stop{background:#854F0B;padding:9px 14px;display:flex;justify-content:space-between;align-items:center}
+.stop span{color:#FAC775;font-size:12px;font-weight:500}
+.sep{background:#633806;color:#EF9F27;font-size:11px;padding:2px 8px;border-radius:var(--border-radius-md)}
+.stage{height:158px;position:relative;background:#fdf8f0;overflow:hidden;border-bottom:0.5px solid var(--color-border-tertiary)}
+.sfloor{position:absolute;bottom:0;left:0;right:0;height:34px;background:#d4c9a8;border-top:2px solid #b8a87a}
+.sdesk{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);width:110px;height:16px;background:#b8a87a;border-radius:3px}
+.ch{position:absolute;bottom:50px;display:flex;flex-direction:column;align-items:center}
+.chl{left:55px}.chr{right:55px}
+.chh{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;margin-bottom:2px}
+.chb{width:30px;height:40px;border-radius:14px 14px 6px 6px}
+.chn{font-size:10px;color:var(--color-text-secondary);margin-top:3px}
+.bub{position:absolute;background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:8px;padding:7px 10px;font-size:11.5px;max-width:148px;line-height:1.5;color:var(--color-text-primary);opacity:0;transition:opacity 0.3s;pointer-events:none}
+.bubl{bottom:105px;left:86px}
+.bubr{bottom:105px;right:86px;text-align:right}
+.bub.show{opacity:1}
+.bubl::after,.bubr::after{content:'';position:absolute;bottom:-6px;width:8px;height:8px;background:var(--color-background-primary);border-right:0.5px solid var(--color-border-secondary);border-bottom:0.5px solid var(--color-border-secondary);transform:rotate(45deg)}
+.bubl::after{left:12px}.bubr::after{right:12px}
+.subbar{background:#111;color:#fff;padding:8px 14px;font-size:12.5px;min-height:38px;text-align:center;line-height:1.5}
+.spk{font-weight:500;margin-right:4px}
+.spk.t{color:#FAC775}.spk.a{color:#EF9F27}
+.sctrl{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--color-background-primary);border-top:0.5px solid var(--color-border-tertiary)}
+.splay{width:32px;height:32px;border-radius:50%;border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;flex-shrink:0}
+.splay:hover{background:var(--color-background-secondary)}
+.sprog{flex:1;height:4px;background:var(--color-background-secondary);border-radius:2px}
+.sfill{height:4px;background:#854F0B;border-radius:2px;width:0%;transition:width 0.2s}
+.stime{font-size:11px;color:var(--color-text-secondary);min-width:32px;text-align:right}
+.tip{padding:10px 14px;border-top:0.5px solid var(--color-border-tertiary);background:var(--color-background-primary)}
+.tiplbl{font-size:11px;color:#854F0B;font-weight:500;margin-bottom:3px}
+.tiptxt{font-size:12px;color:var(--color-text-secondary);line-height:1.6}
+.qcard{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px;margin-bottom:10px}
+.qnum{font-size:11px;color:var(--color-text-secondary);margin-bottom:5px}
+.qtxt{font-size:13.5px;font-weight:500;margin-bottom:10px;line-height:1.5}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{text-align:left;padding:9px 12px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);font-size:12.5px;color:var(--color-text-primary);cursor:pointer;line-height:1.5}
+.opt:hover:not(:disabled){background:var(--color-background-secondary)}
+.opt.ok{background:#E1F5EE;border-color:#1D9E75;color:#04342C}
+.opt.no{background:#FCEBEB;border-color:#E24B4A;color:#501313}
+.fb2{margin-top:8px;padding:8px 10px;border-radius:var(--border-radius-md);font-size:12px;line-height:1.5}
+.fb2.ok{background:#E1F5EE;color:#04342C}
+.fb2.no{background:#FCEBEB;color:#501313}
+.nxt{display:block;width:100%;padding:9px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);font-size:13px;font-weight:500;color:var(--color-text-primary);cursor:pointer;margin-top:8px;text-align:center}
+.nxt:hover{background:var(--color-background-secondary)}
+.scwrap{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:20px;text-align:center;margin-top:1rem}
+.scbig{font-size:40px;font-weight:500;color:var(--color-text-primary);margin:8px 0}
+.scmsg{font-size:13px;color:var(--color-text-secondary);margin-top:8px}
+.rtry{display:inline-block;padding:9px 20px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);font-size:13px;font-weight:500;color:var(--color-text-primary);cursor:pointer;margin-top:12px}
+.ch.talk{animation:bob 0.5s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+</style>
+
+<h2 class="sr-only">บทเรียน Baan Academy: เซ้ง คืออะไร พร้อม scenario และแบบทดสอบ</h2>
+
+<div class="app">
+
+<div class="lh">
+  <div>
+    <div class="lh-mod">Baan Academy · หมวดการขาย</div>
+    <div class="lh-title">เซ้ง (Business/Leasehold Transfer)</div>
+    <div class="lh-sub">การโอนสิทธิ์เช่าหรือกิจการ — นายหน้าต้องรู้อะไรบ้าง</div>
+  </div>
+  <span class="lh-badge">Sale Module</span>
+</div>
+
+<div class="tabs">
+  <button class="tab on" onclick="sw('theory',this)"><i class="ti ti-book" aria-hidden="true"></i> ทฤษฎี</button>
+  <button class="tab" onclick="sw('types',this)"><i class="ti ti-list" aria-hidden="true"></i> ประเภทเซ้ง</button>
+  <button class="tab" onclick="sw('flow',this)"><i class="ti ti-route" aria-hidden="true"></i> ขั้นตอน</button>
+  <button class="tab" onclick="sw('scene',this)"><i class="ti ti-player-play" aria-hidden="true"></i> Scenario</button>
+  <button class="tab" onclick="sw('quiz',this)"><i class="ti ti-pencil" aria-hidden="true"></i> Quiz</button>
+</div>
+
+<div id="s-theory" class="sec show">
+  <div class="card">
+    <div class="ct">เซ้งคืออะไร?</div>
+    <div class="dr">
+      <div class="di a"><i class="ti ti-building-store" style="color:#633806;font-size:18px" aria-hidden="true"></i></div>
+      <div><div class="dt">เซ้ง (เซ้งกิจการ / เซ้งสิทธิ์)</div><div class="dd">การโอน "สิทธิ์การเช่า" หรือ "กิจการที่ดำเนินอยู่" ให้ผู้อื่นโดยได้รับค่าตอบแทน เจ้าของพื้นที่ไม่ได้รับเงินนี้ — ผู้เซ้งรับช่วงสัญญาเช่าและสิ่งที่อยู่ในนั้น</div></div>
+    </div>
+    <div class="dr">
+      <div class="di p"><i class="ti ti-arrows-exchange" style="color:#3C3489;font-size:18px" aria-hidden="true"></i></div>
+      <div><div class="dt">ใครได้รับเงินเซ้ง?</div><div class="dd">ผู้เซ้งออก (ผู้เช่าเดิม) เป็นคนรับเงิน ไม่ใช่เจ้าของอาคาร เงินเซ้งคือค่า "สิทธิ์ที่สั่งสมมา" เช่น ทำเลดี ฐานลูกค้า ตกแต่งที่ลงทุนไป</div></div>
+    </div>
+    <div class="dr">
+      <div class="di t"><i class="ti ti-writing" style="color:#085041;font-size:18px" aria-hidden="true"></i></div>
+      <div><div class="dt">ต้องได้รับอนุญาตจากเจ้าของ</div><div class="dd">สัญญาเช่าส่วนใหญ่ห้ามโอนสิทธิ์โดยไม่ได้รับอนุญาต นายหน้าต้องตรวจสัญญาเช่าก่อนรับงานเซ้งทุกครั้ง</div></div>
+    </div>
+    <div class="dr">
+      <div class="di r"><i class="ti ti-clock" style="color:#791F1F;font-size:18px" aria-hidden="true"></i></div>
+      <div><div class="dt">ระยะเวลาสัญญาที่เหลือ</div><div class="dd">ยิ่งเหลือสัญญานาน ราคาเซ้งยิ่งสูง ผู้ซื้อต้องคำนวณว่าคุ้มไหมกับระยะเวลาที่เหลือ และมีโอกาสต่อสัญญาได้ไหม</div></div>
+    </div>
+  </div>
+  <div class="warn"><strong>จุดเสี่ยงที่นายหน้าต้องระวัง:</strong> เจ้าของอาคารอาจไม่ยินยอมให้โอนสิทธิ์ หรืออาจขอขึ้นค่าเช่าเมื่อต่อสัญญา ต้องให้ผู้ซื้อพบเจ้าของอาคารและยืนยันเงื่อนไขก่อนจ่ายเงินเซ้ง</div>
+  <div class="info"><strong>เซ้ง vs เช่า ต่างกันอย่างไร?</strong><br>เช่า = จ่ายค่าเช่ารายเดือนให้เจ้าของ ไม่มีค่าแรกเข้า (หรือมีแค่ประกัน)<br>เซ้ง = จ่ายก้อนให้ผู้เช่าเดิม แล้วรับช่วงสัญญาต่อ ยังต้องจ่ายค่าเช่ารายเดือนด้วย</div>
+</div>
+
+<div id="s-types" class="sec">
+  <div class="card">
+    <div class="ct">ประเภทของการเซ้งที่พบบ่อยในไทย</div>
+    <div class="dr">
+      <div class="di a"><i class="ti ti-tools" style="color:#633806;font-size:18px" aria-hidden="true"></i></div>
+      <div><div class="dt">เซ้งกิจการพร้อมอุปกรณ์</div><div class="dd">โอนทั้งสิทธิ์เช่า + เครื่องมือ + ลูกค้าประจำ เช่น ร้านอาหาร ร้านกาแฟ ร้านเสริมสวย เงินเซ้งรวมมูลค่าอุปกรณ์และฐานลูกค้าด้วย</div></div>
+    </div>
+    <div class="dr">
+      <div class="di p"><i class="ti ti-door" style="color:#3C3489;font-size:18px" aria-hidden="true"></i></div>
+      <div><div class="dt">เซ้งสิทธิ์เช่าพื้นที่เปล่า</div><div class="dd">โอนสิทธิ์เช่าอย่างเดียว ไม่มีอุปกรณ์หรือกิจการ เหมาะกับผู้ซื้อที่อยากได้ทำเลแต่จะเปลี่ยนประเภทกิจการเอง</dd></div>
+    </div>
+    <div class="dr">
+      <div class="di t"><i class="ti ti-building" style="color:#085041;font-size:18px" aria-hidden="true"></i></div>
+      <div><div class="dt">เซ้งคอนโด/อพาร์ทเมนท์</div><div class="dd">พบในโครงการที่ขายสิทธิ์ leasehold ระยะยาว (30 ปี) ผู้ถือสิทธิ์อาจเซ้งต่อให้คนอื่น โดยที่ดินยังเป็นของเจ้าของเดิม</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ct">ตัวอย่างการคำนวณเซ้งร้านกาแฟ</div>
+    <div class="eg-box">
+      <div class="eg-title">ร้านกาแฟ ทำเลสีลม — สัญญาเหลือ 2 ปี</div>
+      <div class="eg-row"><span class="eg-lbl">ค่าเซ้งสิทธิ์ที่ตกลง</span><span class="eg-val">350,000 บ.</span></div>
+      <div class="eg-row"><span class="eg-lbl">อุปกรณ์ร้าน (เครื่องชง ตู้เย็น)</span><span class="eg-val">120,000 บ.</span></div>
+      <div class="eg-row"><span class="eg-lbl">สต็อกวัตถุดิบ</span><span class="eg-val">30,000 บ.</span></div>
+      <div class="eg-divider"></div>
+      <div class="eg-total"><span class="eg-total-lbl">รวมที่ผู้ซื้อต้องจ่าย</span><span class="eg-total-val">500,000 บ.</span></div>
+      <div style="margin-top:8px;font-size:12px;color:var(--color-text-secondary)">+ ค่าเช่ารายเดือน 25,000 บ. ยังต้องจ่ายให้เจ้าของอาคารต่อไป</div>
+    </div>
+  </div>
+  <div class="info"><strong>ค่าคอมมิชชั่นนายหน้าเซ้ง:</strong> ไม่มีมาตรฐานตายตัวเหมือนซื้อขาย นิยมคิด 3–5% ของราคาเซ้ง หรือตกลงเป็นจำนวนเงินคงที่ ขึ้นอยู่กับขนาดดีลและความยากของงาน</div>
+</div>
+
+<div id="s-flow" class="sec">
+  <div class="card">
+    <div class="ct">ขั้นตอนรับงานเซ้งอย่างมืออาชีพ</div>
+    <div class="flow">
+      <div class="fb"><div class="fn">1</div><div class="fl">ตรวจสัญญาเช่าเดิม</div></div>
+      <div class="fa">›</div>
+      <div class="fb"><div class="fn">2</div><div class="fl">ยืนยันเจ้าของยินยอม</div></div>
+      <div class="fa">›</div>
+      <div class="fb"><div class="fn">3</div><div class="fl">ประเมินมูลค่าเซ้ง</div></div>
+      <div class="fa">›</div>
+      <div class="fb"><div class="fn">4</div><div class="fl">เซ็นสัญญารับงาน</div></div>
+    </div>
+    <div class="flow">
+      <div class="fb"><div class="fn">5</div><div class="fl">หาผู้ซื้อ/ลงประกาศ</div></div>
+      <div class="fa">›</div>
+      <div class="fb"><div class="fn">6</div><div class="fl">พาดูพื้นที่จริง</div></div>
+      <div class="fa">›</div>
+      <div class="fb"><div class="fn">7</div><div class="fl">ต่อรองราคา</div></div>
+      <div class="fa">›</div>
+      <div class="fb"><div class="fn">8</div><div class="fl">ทำสัญญาโอนสิทธิ์</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ct">เช็กลิสต์ก่อนรับงานเซ้ง</div>
+    <div class="dr">
+      <div class="di a"><i class="ti ti-file-check" style="color:#633806;font-size:18px" aria-hidden="true"></i></div>
+      <div><div class="dt">ตรวจสัญญาเช่าต้นฉบับ</div><div class="dd">มีข้อห้ามโอนสิทธิ์หรือไม่? เหลือสัญญากี่ปี? ค่าเช่าปัจจุบันเท่าไหร่? มีเงื่อนไขต่อสัญญาอย่างไร?</div></div>
+    </div>
+    <div class="dr">
+      <div class="di p"><i class="ti ti-user-check" style="color:#3C3489;font-size:18px" aria-hidden="true"></i></div>
+      <div><div class="dt">ได้รับอนุญาตจากเจ้าของอาคาร</div><div class="dd">ขอหนังสือยินยอมเป็นลายลักษณ์อักษร และยืนยันเงื่อนไขการต่อสัญญาหลังหมดอายุ</div></div>
+    </div>
+    <div class="dr">
+      <div class="di t"><i class="ti ti-clipboard-list" style="color:#085041;font-size:18px" aria-hidden="true"></i></div>
+      <div><div class="dt">ทำรายการอุปกรณ์</div><div class="dd">ถ้าเซ้งรวมอุปกรณ์ ต้องทำรายการ (inventory) พร้อมราคาประเมิน เพื่อให้ผู้ซื้อรู้ว่าซื้ออะไรบ้าง</div></div>
+    </div>
+    <div class="dr">
+      <div class="di r"><i class="ti ti-receipt" style="color:#791F1F;font-size:18px" aria-hidden="true"></i></div>
+      <div><div class="dt">ตรวจหนี้สินค้างชำระ</div><div class="dd">ค่าเช่าค้างจ่ายไหม? ค่าน้ำ ค่าไฟ ค่าส่วนกลาง มีหนี้เหลืออยู่ไหม? ผู้ซื้อต้องไม่รับหนี้ที่ไม่รู้</div></div>
+    </div>
+  </div>
+  <div class="good"><strong>Pro tip:</strong> ทำสัญญาโอนสิทธิ์ 3 ฝ่าย — ผู้เซ้งออก, ผู้เซ้งเข้า, และเจ้าของอาคาร ลงนามพร้อมกัน เพื่อป้องกันปัญหาในภายหลัง</div>
+</div>
+
+<div id="s-scene" class="sec">
+  <div class="sbg">
+    <div class="stop"><span class="sep">SCENARIO</span><span>ผู้ซื้อสนใจเซ้งร้าน แต่กังวลเรื่องเจ้าของอาคาร</span></div>
+    <div class="stage">
+      <div class="sfloor"></div>
+      <div class="sdesk"></div>
+      <div class="ch chl" id="ch-t">
+        <div class="chh" style="background:#FAC775;color:#412402">ตู่</div>
+        <div class="chb" style="background:#BA7517"></div>
+        <div class="chn">ตู่ (ผู้ซื้อ)</div>
+      </div>
+      <div class="ch chr" id="ch-a">
+        <div class="chh" style="background:#EF9F27;color:#412402">ส้ม</div>
+        <div class="chb" style="background:#854F0B"></div>
+        <div class="chn">ส้ม (นายหน้า)</div>
+      </div>
+      <div class="bub bubl" id="bub-t"></div>
+      <div class="bub bubr" id="bub-a"></div>
+    </div>
+    <div class="subbar" id="sc-sub"><span style="color:#EF9F27;font-size:12px">กด ▶ เพื่อดู scenario</span></div>
+    <div class="sctrl">
+      <button class="splay" id="sc-btn" onclick="scTog()" aria-label="เล่น/หยุด">▶</button>
+      <div class="sprog"><div class="sfill" id="sc-prog"></div></div>
+      <span class="stime" id="sc-time">0:00</span>
+    </div>
+    <div class="tip">
+      <div class="tiplbl" id="tip-lbl">เทคนิค</div>
+      <div class="tiptxt" id="tip-txt">กดเล่นเพื่อดูเทคนิคนายหน้า</div>
+    </div>
+  </div>
+</div>
+
+<div id="s-quiz" class="sec">
+  <div id="qwrap"></div>
+  <div id="qscore" style="display:none"></div>
+</div>
+
+</div>
+
+<script>
+function sw(id,el){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('show'));
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));
+  document.getElementById('s-'+id).classList.add('show');
+  el.classList.add('on');
+  if(id==='quiz'&&!qi){initQ();}
+}
+
+const lines=[
+  {w:'t',b:'ร้านนี้เซ้งราคา 350,000\nแต่เจ้าของอาคารยินยอมไหมครับ?',sub:'ตู่: ร้านนี้เซ้งราคา 350,000 แต่ไม่แน่ใจว่าเจ้าของอาคารยินยอมให้โอนสิทธิ์ไหม',tip:'ผู้ซื้อถามถูกต้องมากค่ะ — นี่คือจุดเสี่ยงที่สำคัญที่สุดของการเซ้ง',dur:3800},
+  {w:'a',b:'หนูเช็กแล้วค่ะ มีหนังสือ\nยินยอมจากเจ้าของอาคาร',sub:'ส้ม: หนูเช็กแล้วค่ะ ได้รับหนังสือยินยอมจากเจ้าของอาคารเป็นลายลักษณ์อักษรแล้ว',tip:'นายหน้ามืออาชีพเตรียมหนังสือยินยอมก่อนพาลูกค้าดู — ไม่ให้ลูกค้าเป็นคนถาม',dur:3600},
+  {w:'t',b:'สัญญาเช่าเหลืออีก\nกี่ปีครับ?',sub:'ตู่: สัญญาเช่าเหลืออีกกี่ปีครับ และต่อได้ไหม?',tip:'คำถามสำคัญ — ระยะเวลาที่เหลือกำหนดความคุ้มค่าของเงินเซ้ง',dur:3000},
+  {w:'a',b:'เหลือ 2 ปีค่ะ เจ้าของยืนยัน\nต่อได้อีก 3 ปีในราคาเดิม',sub:'ส้ม: เหลือ 2 ปีค่ะ และเจ้าของยืนยันว่าต่อสัญญาได้อีก 3 ปีในราคาค่าเช่าเดิม',tip:'ยืนยันเงื่อนไขต่อสัญญาล่วงหน้า — ทำให้ผู้ซื้อวางแผนระยะยาวได้',dur:3600},
+  {w:'t',b:'มีหนี้ค้างชำระอะไรไหมครับ\nค่าเช่า ค่าน้ำ ค่าไฟ?',sub:'ตู่: มีหนี้ค้างชำระอะไรไหมครับ ค่าเช่า ค่าน้ำ ค่าไฟ?',tip:'ผู้ซื้อถามเรื่องหนี้ค้างชำระ — นายหน้าต้องตรวจสอบก่อนพาดูเสมอ',dur:3200},
+  {w:'a',b:'ตรวจแล้วค่ะ ชำระครบทุกอย่าง\nมีใบเสร็จให้ดูได้เลย',sub:'ส้ม: ตรวจสอบแล้วค่ะ ชำระครบทุกรายการ มีใบเสร็จย้อนหลัง 6 เดือนให้ดูได้เลย',tip:'เตรียมหลักฐานให้พร้อม — ผู้ซื้อมั่นใจได้ทันที ไม่ต้องรอ',dur:3400},
+];
+let sp=false,sel=0,stmr=null,scur=-1,sdur=lines.reduce((a,l)=>a+l.dur,0);
+function scTog(){
+  if(sp){clearInterval(stmr);sp=false;document.getElementById('sc-btn').textContent='▶';document.getElementById('ch-t').classList.remove('talk');document.getElementById('ch-a').classList.remove('talk');}
+  else{if(sel>=sdur)sel=0;sp=true;document.getElementById('sc-btn').textContent='⏸';stmr=setInterval(scTick,100);scShow();}
+}
+function scShow(){
+  let acc=0;
+  for(let i=0;i<lines.length;i++){acc+=lines[i].dur;if(sel<acc){if(i!==scur){scur=i;const l=lines[i];const bt=document.getElementById('bub-t');const ba=document.getElementById('bub-a');const ct=document.getElementById('ch-t');const ca=document.getElementById('ch-a');bt.classList.remove('show');ba.classList.remove('show');ct.classList.remove('talk');ca.classList.remove('talk');if(l.w==='t'){bt.innerHTML=l.b.replace('\n','<br>');bt.classList.add('show');ct.classList.add('talk');document.getElementById('sc-sub').innerHTML=`<span class="spk t">ตู่</span>${l.sub.replace('ตู่: ','')}`;} else{ba.innerHTML=l.b.replace('\n','<br>');ba.classList.add('show');ca.classList.add('talk');document.getElementById('sc-sub').innerHTML=`<span class="spk a">ส้ม</span>${l.sub.replace('ส้ม: ','')}`;} document.getElementById('tip-txt').textContent=l.tip;}break;}}
+}
+function scTick(){
+  sel+=100;
+  document.getElementById('sc-prog').style.width=Math.min(sel/sdur*100,100)+'%';
+  const s=Math.floor(sel/1000);
+  document.getElementById('sc-time').textContent=Math.floor(s/60)+':'+(s%60<10?'0':'')+s%60;
+  scShow();
+  if(sel>=sdur){clearInterval(stmr);sp=false;document.getElementById('sc-btn').textContent='▶';document.getElementById('ch-t').classList.remove('talk');document.getElementById('ch-a').classList.remove('talk');}
+}
+
+const qs=[
+  {q:'ใครได้รับเงินเซ้ง?',opts:['เจ้าของอาคาร/ที่ดิน','ธนาคารที่ปล่อยสินเชื่อ','ผู้เช่าเดิมที่โอนสิทธิ์ออกไป','นายหน้าผู้จัดการดีล'],ans:2,ok:'ถูกต้องค่ะ! เงินเซ้งเป็นของผู้เช่าเดิม ไม่ใช่เจ้าของอาคาร เป็นค่า "สิทธิ์" ที่สะสมมา',no:'ยังไม่ใช่ค่ะ เงินเซ้งไปที่ผู้เช่าเดิม (ผู้เซ้งออก) เจ้าของอาคารได้แค่ค่าเช่ารายเดือนตามปกติ'},
+  {q:'ก่อนรับงานเซ้ง นายหน้าต้องตรวจสิ่งใดเป็นอันดับแรก?',opts:['ราคาตลาดของทำเลนั้น','สัญญาเช่าต้นฉบับและการอนุญาตโอนสิทธิ์','จำนวนลูกค้าของร้านเดิม','สภาพอุปกรณ์ในร้าน'],ans:1,ok:'ถูกต้องค่ะ! ถ้าสัญญาเช่าห้ามโอนสิทธิ์ ดีลทั้งหมดทำไม่ได้ ต้องตรวจก่อนเสมอ',no:'ยังไม่ใช่ค่ะ สิ่งแรกที่สำคัญที่สุดคือตรวจว่าสัญญาเช่าอนุญาตให้โอนสิทธิ์ได้หรือไม่'},
+  {q:'เซ้งกิจการพร้อมอุปกรณ์ต่างจากเซ้งสิทธิ์เช่าพื้นที่เปล่าอย่างไร?',opts:['ต่างกันแค่ราคา','เซ้งกิจการรวมอุปกรณ์และฐานลูกค้า เซ้งพื้นที่เปล่าได้แค่สิทธิ์เช่า','เซ้งพื้นที่เปล่าไม่ต้องได้รับอนุญาตจากเจ้าของ','เซ้งกิจการไม่มีค่าคอมนายหน้า'],ans:1,ok:'ถูกต้องค่ะ! เซ้งกิจการรวมทุกอย่าง — อุปกรณ์ ลูกค้าเก่า สูตร เซ้งพื้นที่เปล่าเอาแค่ทำเล',no:'ยังไม่ใช่ค่ะ ความต่างหลักคือสิ่งที่รวมในราคาเซ้ง ไม่ใช่เรื่องราคาหรืออนุญาต'},
+  {q:'ผู้ซื้อถามว่ามีหนี้ค้างชำระไหม นายหน้าควรทำอย่างไร?',opts:['บอกว่าไม่รู้ ให้ถามผู้เซ้งออกเอง','แสดงใบเสร็จค่าเช่า ค่าน้ำ ค่าไฟ ที่ตรวจแล้ว','บอกว่าเป็นเรื่องของผู้ซื้อต้องตรวจเอง','เปลี่ยนเรื่องโดยชมว่าทำเลดีมาก'],ans:1,ok:'ถูกต้องค่ะ! นายหน้าเตรียมหลักฐานให้พร้อมก่อนพาดู แสดงถึงความเป็นมืออาชีพ',no:'ยังไม่ใช่ค่ะ นายหน้าต้องตรวจสอบและเตรียมหลักฐานล่วงหน้า ไม่ใช่ผลักภาระให้ผู้ซื้อ'},
+  {q:'สัญญาโอนสิทธิ์เซ้งที่ดีควรมีกี่ฝ่ายลงนาม?',opts:['2 ฝ่าย — ผู้เซ้งออกและผู้เซ้งเข้า','3 ฝ่าย — ผู้เซ้งออก ผู้เซ้งเข้า และเจ้าของอาคาร','เพียงฝ่ายเดียว — แค่ผู้เซ้งเข้าเซ็น','ไม่ต้องทำสัญญา จ่ายเงินได้เลย'],ans:1,ok:'ถูกต้องค่ะ! 3 ฝ่ายพร้อมกัน ป้องกันปัญหาในภายหลัง เจ้าของอาคารต้องยืนยันรับรู้ด้วย',no:'ยังไม่ใช่ค่ะ ต้องมีเจ้าของอาคารร่วมลงนามด้วย มิฉะนั้นอาจเกิดปัญหาได้ในภายหลัง'},
+];
+let qi=false,qc=0,qs2=0,qa=[];
+function initQ(){qi=true;renderQ();}
+function renderQ(){
+  const w=document.getElementById('qwrap');
+  if(qc>=qs.length){w.innerHTML='';showSc();return;}
+  const q=qs[qc];const done=qa[qc]!==undefined;
+  w.innerHTML=`<div class="qcard"><div class="qnum">ข้อ ${qc+1} / ${qs.length}</div><div class="qtxt">${q.q}</div><div class="opts">${q.opts.map((o,i)=>`<button class="opt${done?(i===q.ans?' ok':i===qa[qc]?' no':''):''}" onclick="ansQ(${i})" ${done?'disabled':''}>${String.fromCharCode(65+i)}. ${o}</button>`).join('')}</div>${done?`<div class="fb2 ${qa[qc]===q.ans?'ok':'no'}">${qa[qc]===q.ans?q.ok:q.no}</div>`:''}</div>${done?`<button class="nxt" onclick="nxtQ()">${qc<qs.length-1?'ข้อถัดไป →':'ดูผลคะแนน →'}</button>`:''}`;
+}
+function ansQ(i){if(qa[qc]!==undefined)return;qa[qc]=i;if(i===qs[qc].ans)qs2++;renderQ();}
+function nxtQ(){qc++;renderQ();}
+function showSc(){
+  document.getElementById('qscore').style.display='block';
+  const p=Math.round(qs2/qs.length*100);
+  const m=p===100?'เยี่ยมมากค่ะ! เข้าใจเรื่องเซ้งครบทุกข้อ':p>=80?'เก่งมากค่ะ ทบทวนข้อที่พลาดนะคะ':p>=60?'ดีค่ะ ควรทบทวนเรื่องขั้นตอนและสัญญา 3 ฝ่าย':'ลองอ่านทฤษฎีและดู scenario อีกรอบแล้วทำใหม่นะคะ';
+  document.getElementById('qscore').innerHTML=`<div class="scwrap"><div style="font-size:13px;color:var(--color-text-secondary)">คะแนน</div><div class="scbig">${qs2}/${qs.length}</div><div style="font-size:13px;color:var(--color-text-secondary)">${p}%</div><div class="scmsg">${m}</div><button class="rtry" onclick="rtryQ()">ทำใหม่</button><button class="rtry" style="margin-left:8px" onclick="sendPrompt('ทำบทเรียนขายฝาก (Sale with Right of Redemption) ให้หน่อยค่ะ ↗')">บทเรียนถัดไป: ขายฝาก ↗</button></div>`;
+}
+function rtryQ(){qc=0;qs2=0;qa=[];document.getElementById('qscore').style.display='none';renderQ();}
+</script>

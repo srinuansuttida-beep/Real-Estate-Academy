@@ -1,0 +1,429 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.app{font-family:var(--font-sans);color:var(--color-text-primary);padding:1rem 0}
+.course-header{background:#185FA5;border-radius:var(--border-radius-lg);padding:18px 20px;margin-bottom:1.2rem}
+.ch-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.ch-badge{background:#E6F1FB;color:#0C447C;font-size:11px;padding:3px 10px;border-radius:var(--border-radius-md);font-weight:500;white-space:nowrap}
+.ch-title{font-size:18px;font-weight:500;color:#fff;margin:6px 0 4px}
+.ch-sub{font-size:12px;color:#B5D4F4}
+.ch-prog{margin-top:14px}
+.ch-prog-label{display:flex;justify-content:space-between;font-size:11px;color:#85B7EB;margin-bottom:5px}
+.ch-prog-bar{height:4px;background:rgba(255,255,255,0.2);border-radius:2px}
+.ch-prog-fill{height:4px;background:#fff;border-radius:2px;transition:width 0.4s}
+.section-row{display:flex;align-items:center;gap:8px;margin:1.2rem 0 0.6rem}
+.section-label{font-size:12px;font-weight:500;color:var(--color-text-secondary);letter-spacing:0.5px;text-transform:uppercase}
+.section-line{flex:1;height:0.5px;background:var(--color-border-tertiary)}
+.module-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);margin-bottom:8px;overflow:hidden;transition:border-color 0.2s}
+.module-card:hover{border-color:var(--color-border-secondary)}
+.module-card.active{border-color:#185FA5}
+.mc-header{display:flex;align-items:center;gap:12px;padding:13px 16px;cursor:pointer}
+.mc-icon{width:36px;height:36px;border-radius:var(--border-radius-md);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.mc-info{flex:1;min-width:0}
+.mc-title{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.mc-sub{font-size:12px;color:var(--color-text-secondary);margin-top:2px}
+.mc-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.mc-status{font-size:11px;padding:2px 8px;border-radius:var(--border-radius-md);font-weight:500}
+.status-new{background:#E6F1FB;color:#0C447C}
+.status-done{background:#E1F5EE;color:#085041}
+.status-tip{background:#FAEEDA;color:#633806}
+.mc-chevron{font-size:14px;color:var(--color-text-secondary);transition:transform 0.2s}
+.mc-chevron.open{transform:rotate(180deg)}
+.mc-body{display:none;border-top:0.5px solid var(--color-border-tertiary);padding:14px 16px;background:var(--color-background-secondary)}
+.mc-body.show{display:block}
+.cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.cat-card{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:12px;background:var(--color-background-primary)}
+.cat-head{font-size:13px;font-weight:500;margin-bottom:8px;padding-bottom:6px;border-bottom:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;gap:6px}
+.cat-row{display:flex;gap:6px;margin-bottom:5px;font-size:12px;align-items:flex-start}
+.cat-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;margin-top:5px}
+.cat-txt{color:var(--color-text-secondary);line-height:1.4;flex:1}
+.cat-txt strong{color:var(--color-text-primary);font-weight:500}
+.sale-type-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
+.st-card{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:10px 12px;background:var(--color-background-primary)}
+.st-title{font-size:12.5px;font-weight:500;margin-bottom:4px}
+.st-desc{font-size:11.5px;color:var(--color-text-secondary);line-height:1.5}
+.st-tag{display:inline-block;font-size:10px;padding:1px 6px;border-radius:var(--border-radius-md);margin-top:5px}
+.warn-sm{background:#FCEBEB;border:0.5px solid #F09595;border-radius:var(--border-radius-md);padding:8px 12px;font-size:12px;color:#501313;margin-top:8px;line-height:1.5}
+.info-sm{background:#E6F1FB;border:0.5px solid #85B7EB;border-radius:var(--border-radius-md);padding:8px 12px;font-size:12px;color:#042C53;margin-top:8px;line-height:1.5}
+.good-sm{background:#E1F5EE;border:0.5px solid #5DCAA5;border-radius:var(--border-radius-md);padding:8px 12px;font-size:12px;color:#04342C;margin-top:8px;line-height:1.5}
+.tip-sm{background:#FAEEDA;border:0.5px solid #EF9F27;border-radius:var(--border-radius-md);padding:8px 12px;font-size:12px;color:#412402;margin-top:8px;line-height:1.5}
+.step-list{display:flex;flex-direction:column;gap:0}
+.step-item{display:flex;gap:12px;padding:10px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.step-item:last-child{border-bottom:none}
+.step-num{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0;margin-top:1px}
+.step-body{flex:1}
+.step-title{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.step-desc{font-size:12px;color:var(--color-text-secondary);margin-top:3px;line-height:1.5}
+.step-tag{display:inline-block;font-size:11px;padding:2px 7px;border-radius:var(--border-radius-md);margin-top:5px}
+.resource-link{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:7px 12px;background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);font-size:12px;color:#185FA5;cursor:pointer}
+.resource-link:hover{background:var(--color-background-secondary);border-color:#185FA5}
+.resource-label{font-size:10px;color:var(--color-text-secondary);display:block;margin-top:2px}
+.doc-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.doc-item{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);font-size:12px;color:var(--color-text-primary)}
+.buyer-tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.btab{padding:5px 14px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);font-size:12px;cursor:pointer;background:var(--color-background-primary);color:var(--color-text-secondary)}
+.btab.on{background:#185FA5;color:#fff;border-color:#185FA5}
+.buyer-sec{display:none}.buyer-sec.show{display:block}
+.divider{height:0.5px;background:var(--color-border-tertiary);margin:10px 0}
+</style>
+
+<h2 class="sr-only">Baan Academy — Sale 1: Sale Category + Best Practice</h2>
+
+<div class="app">
+
+<div class="course-header">
+  <div class="ch-top">
+    <div>
+      <div style="font-size:11px;color:#85B7EB">Baan Academy · Professional Best Practice</div>
+      <div class="ch-title">Sale 1 — การขายอสังหาฯ มืออาชีพ</div>
+      <div class="ch-sub">ประเภทการขาย · Presale & Resale · Best Practice · เอกสารโอน · กฎมัดจำ</div>
+    </div>
+    <span class="ch-badge">Sales Module</span>
+  </div>
+  <div class="ch-prog">
+    <div class="ch-prog-label"><span>ความคืบหน้า</span><span id="prog-txt">0 / 4 โมดูล</span></div>
+    <div class="ch-prog-bar"><div class="ch-prog-fill" id="prog-fill" style="width:0%"></div></div>
+  </div>
+</div>
+
+<!-- SECTION 1: Sale Category -->
+<div class="section-row"><span class="section-label">1. Sale Category — ประเภทการขาย</span><div class="section-line"></div></div>
+
+<div class="module-card" id="m-category">
+  <div class="mc-header" onclick="tog('category')">
+    <div class="mc-icon" style="background:#E6F1FB"><i class="ti ti-category" style="color:#185FA5" aria-hidden="true"></i></div>
+    <div class="mc-info">
+      <div class="mc-title">Sale Category — Presale, Resale และอื่นๆ</div>
+      <div class="mc-sub">6 ประเภทที่นายหน้าต้องรู้จักและแยกให้ออก</div>
+    </div>
+    <div class="mc-right">
+      <span class="mc-status status-tip">ควรรู้</span>
+      <i class="ti ti-chevron-down mc-chevron" id="chev-category" aria-hidden="true"></i>
+    </div>
+  </div>
+  <div class="mc-body" id="body-category">
+
+    <!-- Presale vs Resale -->
+    <div style="font-size:13px;font-weight:500;margin-bottom:10px;color:var(--color-text-primary)">Presale vs Resale — ความต่างหลัก</div>
+    <div class="cat-grid">
+      <div class="cat-card" style="border-color:#185FA5">
+        <div class="cat-head" style="color:#0C447C"><i class="ti ti-building-skyscraper" style="font-size:14px" aria-hidden="true"></i> Presale (ซื้อก่อนสร้าง)</div>
+        <div class="cat-row"><div class="cat-dot" style="background:#185FA5"></div><div class="cat-txt"><strong>ราคา</strong> ต่ำกว่าตลาด 10–30% เพราะจ่ายล่วงหน้า</div></div>
+        <div class="cat-row"><div class="cat-dot" style="background:#185FA5"></div><div class="cat-txt"><strong>รอเวลา</strong> 1–5 ปีกว่าจะโอน</div></div>
+        <div class="cat-row"><div class="cat-dot" style="background:#185FA5"></div><div class="cat-txt"><strong>ความเสี่ยง</strong> Developer ล้ม โครงการสร้างไม่เสร็จ</div></div>
+        <div class="cat-row"><div class="cat-dot" style="background:#185FA5"></div><div class="cat-txt"><strong>ผลตอบแทน</strong> Flip หรือปล่อยเช่าหลังโอน</div></div>
+        <div class="cat-row"><div class="cat-dot" style="background:#185FA5"></div><div class="cat-txt"><strong>สัญญา</strong> จองและสัญญาจะซื้อจะขาย (ก่อนโอน)</div></div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-head" style="color:var(--color-text-secondary)"><i class="ti ti-home" style="font-size:14px" aria-hidden="true"></i> Resale (ซื้อมือสอง)</div>
+        <div class="cat-row"><div class="cat-dot" style="background:#888"></div><div class="cat-txt"><strong>ราคา</strong> ราคาตลาดปัจจุบัน อาจต่อรองได้</div></div>
+        <div class="cat-row"><div class="cat-dot" style="background:#888"></div><div class="cat-txt"><strong>รอเวลา</strong> โอนได้เร็ว 30–60 วัน</div></div>
+        <div class="cat-row"><div class="cat-dot" style="background:#888"></div><div class="cat-txt"><strong>ความเสี่ยง</strong> สภาพทรัพย์ ภาระผูกพัน หนี้ส่วนกลาง</div></div>
+        <div class="cat-row"><div class="cat-dot" style="background:#888"></div><div class="cat-txt"><strong>ผลตอบแทน</strong> ปล่อยเช่าได้ทันทีหลังโอน</div></div>
+        <div class="cat-row"><div class="cat-dot" style="background:#888"></div><div class="cat-txt"><strong>สัญญา</strong> สัญญาจะซื้อจะขาย + โอนวันเดียว</div></div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Other sale types -->
+    <div style="font-size:13px;font-weight:500;margin-bottom:10px;color:var(--color-text-primary)">ประเภทการขายอื่นที่นายหน้าต้องรู้จัก</div>
+    <div class="sale-type-grid">
+      <div class="st-card">
+        <div class="st-title" style="color:#534AB7"><i class="ti ti-certificate" style="font-size:13px;margin-right:4px" aria-hidden="true"></i>ฝากขาย (Listing)</div>
+        <div class="st-desc">เจ้าของมอบนายหน้าหาผู้ซื้อ กรรมสิทธิ์ไม่โอนจนกว่าจะขายสำเร็จ</div>
+        <span class="st-tag" style="background:#EEEDFE;color:#3C3489">Exclusive / Open</span>
+      </div>
+      <div class="st-card">
+        <div class="st-title" style="color:#791F1F"><i class="ti ti-arrows-left-right" style="font-size:13px;margin-right:4px" aria-hidden="true"></i>ขายฝาก (Sale w/ Redemption)</div>
+        <div class="st-desc">โอนกรรมสิทธิ์ก่อน มีสิทธิ์ไถ่คืน ความเสี่ยงสูง ใช้ระดมทุนด่วน</div>
+        <span class="st-tag" style="background:#FCEBEB;color:#791F1F">ความเสี่ยงสูง</span>
+      </div>
+      <div class="st-card">
+        <div class="st-title" style="color:#633806"><i class="ti ti-building-store" style="font-size:13px;margin-right:4px" aria-hidden="true"></i>เซ้ง (Business Transfer)</div>
+        <div class="st-desc">โอนสิทธิ์เช่าหรือกิจการ เจ้าของที่ดินไม่ได้รับเงินเซ้ง</div>
+        <span class="st-tag" style="background:#FAEEDA;color:#633806">สิทธิ์เช่า</span>
+      </div>
+      <div class="st-card">
+        <div class="st-title" style="color:#27500A"><i class="ti ti-clock" style="font-size:13px;margin-right:4px" aria-hidden="true"></i>Leasehold Transfer</div>
+        <div class="st-desc">โอนสิทธิ์เช่าระยะยาว 30 ปี กรรมสิทธิ์ยังเป็นของเจ้าของเดิม</div>
+        <span class="st-tag" style="background:#EAF3DE;color:#27500A">30 ปี</span>
+      </div>
+      <div class="st-card">
+        <div class="st-title" style="color:#185FA5"><i class="ti ti-refresh" style="font-size:13px;margin-right:4px" aria-hidden="true"></i>Flip (ซื้อมาขายไป)</div>
+        <div class="st-desc">ซื้อ Presale แล้วโอนขายต่อทันที หรือซื้อมือสองรีโนเวทแล้วขาย</div>
+        <span class="st-tag" style="background:#E6F1FB;color:#0C447C">นักลงทุน</span>
+      </div>
+      <div class="st-card">
+        <div class="st-title" style="color:#085041"><i class="ti ti-building-community" style="font-size:13px;margin-right:4px" aria-hidden="true"></i>NPA / ทรัพย์มือสอง ธนาคาร</div>
+        <div class="st-desc">ทรัพย์ที่ธนาคารยึดมาจากลูกหนี้ ราคาต่ำกว่าตลาด แต่ขายตามสภาพ</div>
+        <span class="st-tag" style="background:#E1F5EE;color:#085041">ราคาดี</span>
+      </div>
+    </div>
+
+    <div class="tip-sm"><strong>แนะนำเพิ่มเติมสำหรับ Baan Academy:</strong> ควรสอนให้นักเรียนระบุประเภทการขายก่อนทุกดีล เพราะแต่ละประเภทมีเอกสาร ความเสี่ยง และขั้นตอนต่างกัน นายหน้าที่แยกออกได้เร็วจะวางแผนงานได้แม่นกว่า</div>
+
+    <div class="info-sm"><strong>Presale Tips ที่นายหน้าต้องเตือนลูกค้า:</strong><br>
+    · ตรวจ EIA Approval ก่อน — โครงการที่ยังไม่ผ่าน EIA ยังสร้างไม่ได้<br>
+    · ดู Track Record ของ Developer — เคยส่งมอบตรงเวลาไหม?<br>
+    · เงินดาวน์ระหว่างผ่อนก่อนโอนหายถ้า Developer ล้ม<br>
+    · สัญญา Presale ไม่ใช่สัญญาจะซื้อจะขายจริง — สิทธิ์คุ้มครองน้อยกว่า</div>
+  </div>
+</div>
+
+<!-- SECTION 2: Best Practice -->
+<div class="section-row"><span class="section-label">2. Best Practice — ขั้นตอนมืออาชีพ</span><div class="section-line"></div></div>
+
+<!-- MODULE: Thai Buyer -->
+<div class="module-card" id="m-thai">
+  <div class="mc-header" onclick="tog('thai')">
+    <div class="mc-icon" style="background:#EAF3DE"><i class="ti ti-user-check" style="color:#27500A" aria-hidden="true"></i></div>
+    <div class="mc-info">
+      <div class="mc-title">ลูกค้าชาวไทย — Thai Buyer Checklist</div>
+      <div class="mc-sub">ขั้นตอน 2.1–2.9 ครบกระบวน</div>
+    </div>
+    <div class="mc-right">
+      <span class="mc-status status-new">ใหม่</span>
+      <i class="ti ti-chevron-down mc-chevron" id="chev-thai" aria-hidden="true"></i>
+    </div>
+  </div>
+  <div class="mc-body" id="body-thai">
+    <div class="buyer-tabs">
+      <button class="btab on" onclick="bsw('thai','steps',this)">ขั้นตอน</button>
+      <button class="btab" onclick="bsw('thai','docs',this)">เอกสารโอน</button>
+    </div>
+    <div class="buyer-sec show" id="thai-steps">
+      <div class="step-list">
+        <div class="step-item">
+          <div class="step-num" style="background:#E6F1FB;color:#0C447C">2.1</div>
+          <div class="step-body">
+            <div class="step-title">ประเมินมูลค่าทรัพย์ด้วย D-Value</div>
+            <div class="step-desc">เปรียบเทียบราคาตลาด ราคาประเมินกรมที่ดิน และราคาโอนจริงในพื้นที่ใกล้เคียง ใช้ DDProperty / Hipflat / กรมธนารักษ์ประกอบ</div>
+            <span class="step-tag" style="background:#E6F1FB;color:#0C447C">ประเมินราคา</span>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num" style="background:#FAEEDA;color:#633806">2.2</div>
+          <div class="step-body">
+            <div class="step-title">วิเคราะห์กำไร-ขาดทุน Developer</div>
+            <div class="step-desc">ตรวจสถานะ Developer — โครงการก่อสร้างเสร็จไหม? มีหนี้สินสูงไหม? EIA ผ่านหรือยัง? ดู checklist 5 ข้อก่อนแนะนำลูกค้า</div>
+            <span class="step-tag" style="background:#FAEEDA;color:#633806">Due Diligence</span>
+            <div style="margin-top:8px">
+              <div style="font-size:11px;color:var(--color-text-secondary);margin-bottom:5px;font-weight:500">แหล่งข้อมูลอ้างอิง</div>
+              <a class="resource-link" onclick="openLink('https://thinkofliving.com/%E0%B8%A3%E0%B8%B2%E0%B8%A2%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%A7%E0%B8%B4%E0%B8%94%E0%B8%B5%E0%B9%82%E0%B8%AD/%E0%B8%8B%E0%B8%B7%E0%B9%89%E0%B8%AD%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%95%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B9%84%E0%B8%94%E0%B9%89%E0%B8%AD%E0%B8%A2%E0%B8%B9%E0%B9%88-checklist-5-%E0%B8%82%E0%B9%89%E0%B8%AD%E0%B8%AA%E0%B9%88%E0%B8%AD%E0%B8%87-developer-%E0%B9%82%E0%B8%84%E0%B8%A3%E0%B8%87%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%84%E0%B8%B8%E0%B8%93%E0%B8%8B%E0%B8%B7%E0%B9%89%E0%B8%AD%E0%B8%88%E0%B8%B0%E0%B9%84%E0%B8%94%E0%B9%89%E0%B9%82%E0%B8%AD%E0%B8%99%E0%B8%88%E0%B8%A3%E0%B8%B4%E0%B8%87%E0%B8%AB%E0%B8%A3%E0%B8%B7%E0%B8%AD%E0%B9%84%E0%B8%94%E0%B9%89%E0%B9%81%E0%B8%84%E0%B9%88%E0%B9%83%E0%B8%9A%E0%B8%88%E0%B8%AD%E0%B8%87-1106668/')">
+                <i class="ti ti-external-link" aria-hidden="true"></i>
+                <div><span>Checklist 5 ข้อ — ส่อง Developer ก่อนซื้อ</span><span class="resource-label">thinkofliving.com</span></div>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num" style="background:#EEEDFE;color:#3C3489">2.3</div>
+          <div class="step-body">
+            <div class="step-title">ตรวจโฉนด / Chanote</div>
+            <div class="step-desc">ยืนยันประเภทโฉนด (ท.ด.4336 vs นส.3 ก vs นส.3) ตรวจชื่อเจ้าของ ขนาด และพิกัด GPS ว่าตรงกับทรัพย์จริง</div>
+            <span class="step-tag" style="background:#EEEDFE;color:#3C3489">โฉนดที่ดิน</span>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num" style="background:#FCEBEB;color:#791F1F">2.4</div>
+          <div class="step-body">
+            <div class="step-title">คัดโฉนด — ตรวจภาระผูกพัน</div>
+            <div class="step-desc">ขอคัดโฉนดจากกรมที่ดินเพื่อดูว่ามีจำนอง ภาระจำยอม หรือข้อห้ามใดๆ บันทึกอยู่หรือไม่ ทำก่อนลูกค้าจ่ายมัดจำเสมอ</div>
+            <span class="step-tag" style="background:#FCEBEB;color:#791F1F">ความเสี่ยง</span>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num" style="background:#E1F5EE;color:#085041">2.5</div>
+          <div class="step-body">
+            <div class="step-title">ตรวจค่าส่วนกลาง กฎนิติบุคคล และสิ่งอำนวยความสะดวก</div>
+            <div class="step-desc">ค่าส่วนกลาง (บาท/ตร.ม./ปี) · ค่าที่จอดรถ · กฎสัตว์เลี้ยง · ระบบ smoke alarm · นโยบายหลังเวลาทำการ · หนี้ค้างชำระส่วนกลางของห้อง</div>
+            <span class="step-tag" style="background:#E1F5EE;color:#085041">นิติบุคคล</span>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num" style="background:#FAEEDA;color:#633806">2.6</div>
+          <div class="step-body">
+            <div class="step-title">ตรวจสภาพทรัพย์ก่อนตัดสินใจ</div>
+            <div class="step-desc">พาลูกค้าดูจริง บันทึกสภาพทุกห้อง รายการเฟอร์นิเจอร์/อุปกรณ์ที่รวม ถ่ายรูปและวิดีโอก่อนเซ็น ทำ Condition Report ถ้าจำเป็น</div>
+            <span class="step-tag" style="background:#FAEEDA;color:#633806">ตรวจสภาพ</span>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num" style="background:#E6F1FB;color:#0C447C">2.7</div>
+          <div class="step-body">
+            <div class="step-title">ทำสัญญาหลังลูกค้าวางมัดจำ</div>
+            <div class="step-desc">มัดจำปกติ 1–3% · เซ็น "สัญญามัดจำ" ทันที ระบุราคา เงื่อนไข วันโอน และบทปรับถ้าผิดนัด · จากนั้นทำสัญญาจะซื้อจะขาย</div>
+            <span class="step-tag" style="background:#E6F1FB;color:#0C447C">สัญญา</span>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num" style="background:#EEEDFE;color:#3C3489">2.8</div>
+          <div class="step-body">
+            <div class="step-title">เตรียมเอกสารวันโอน</div>
+            <div class="step-desc">กดแท็บ "เอกสารโอน" เพื่อดู checklist ครบถ้วน</div>
+            <span class="step-tag" style="background:#EEEDFE;color:#3C3489">เอกสาร</span>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num" style="background:#E1F5EE;color:#085041">2.9</div>
+          <div class="step-body">
+            <div class="step-title">ติดต่อสำนักงานที่ดินที่ถูกต้อง</div>
+            <div class="step-desc">โอนที่สำนักงานที่ดินที่โฉนดสังกัดเท่านั้น · เช็กล่วงหน้าผ่าน <span style="color:#185FA5;cursor:pointer" onclick="openLink('https://www.dol.go.th')">dol.go.th</span> · Pre-screen สัญญาก่อนวันนัด</div>
+            <span class="step-tag" style="background:#E1F5EE;color:#085041">กรมที่ดิน</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="buyer-sec" id="thai-docs">
+      <div class="step-desc" style="margin-bottom:10px">เอกสารที่ต้องเตรียมครบก่อนวันโอนกรรมสิทธิ์</div>
+      <div class="doc-grid">
+        <div class="doc-item"><i class="ti ti-file-certificate" style="color:#185FA5;font-size:16px" aria-hidden="true"></i>โฉนดที่ดิน / Chanote ต้นฉบับ</div>
+        <div class="doc-item"><i class="ti ti-id" style="color:#185FA5;font-size:16px" aria-hidden="true"></i>บัตรประชาชน / Passport ทุกฝ่าย</div>
+        <div class="doc-item"><i class="ti ti-file-text" style="color:#185FA5;font-size:16px" aria-hidden="true"></i>สัญญาจะซื้อจะขาย</div>
+        <div class="doc-item"><i class="ti ti-building-bank" style="color:#185FA5;font-size:16px" aria-hidden="true"></i>Cashier's Cheque ค่าโอน</div>
+        <div class="doc-item"><i class="ti ti-receipt" style="color:#185FA5;font-size:16px" aria-hidden="true"></i>ใบเสร็จค่าภาษี / ค่าธรรมเนียม</div>
+        <div class="doc-item"><i class="ti ti-writing" style="color:#185FA5;font-size:16px" aria-hidden="true"></i>หนังสือมอบอำนาจ (ถ้ามี)</div>
+        <div class="doc-item"><i class="ti ti-home" style="color:#185FA5;font-size:16px" aria-hidden="true"></i>ใบปลอดหนี้ส่วนกลาง (คอนโด)</div>
+        <div class="doc-item"><i class="ti ti-file-check" style="color:#185FA5;font-size:16px" aria-hidden="true"></i>หนังสือรับรองนิติบุคคล (คอนโด)</div>
+      </div>
+      <div class="good-sm"><strong>เคล็ดลับ:</strong> ชำระด้วย Cashier's Cheque จากธนาคารไทยเท่านั้น เช็กรายการให้ครบก่อนวันโอนเพราะแก้ไขไม่ได้วันเดียวกัน</div>
+    </div>
+  </div>
+</div>
+
+<!-- MODULE: Foreign Buyer -->
+<div class="module-card" id="m-foreign">
+  <div class="mc-header" onclick="tog('foreign')">
+    <div class="mc-icon" style="background:#EEEDFE"><i class="ti ti-world" style="color:#3C3489" aria-hidden="true"></i></div>
+    <div class="mc-info">
+      <div class="mc-title">ลูกค้าต่างชาติ — Foreign Buyer Rules</div>
+      <div class="mc-sub">ทุกขั้นตอนเหมือนไทย + กฎเพิ่มเติม</div>
+    </div>
+    <div class="mc-right">
+      <span class="mc-status status-new">ใหม่</span>
+      <i class="ti ti-chevron-down mc-chevron" id="chev-foreign" aria-hidden="true"></i>
+    </div>
+  </div>
+  <div class="mc-body" id="body-foreign">
+    <div class="buyer-tabs">
+      <button class="btab on" onclick="bsw('foreign','rules',this)">กฎสำคัญ</button>
+      <button class="btab" onclick="bsw('foreign','docs',this)">เอกสารเพิ่ม</button>
+    </div>
+    <div class="buyer-sec show" id="foreign-rules">
+      <div class="step-list">
+        <div class="step-item">
+          <div class="step-num" style="background:#EEEDFE;color:#3C3489">1</div>
+          <div class="step-body">
+            <div class="step-title">ตรวจ Quota ต่างชาติ vs ไทย (คอนโด)</div>
+            <div class="step-desc">คอนโดมีโควต้าต่างชาติถือครอง Freehold ไม่เกิน 49% ของพื้นที่ทั้งโครงการ ต้องตรวจยอดคงเหลือก่อนนำเสนอ ถ้าเต็มต้องซื้อในนาม Leasehold หรือหาโครงการอื่น</div>
+            <span class="step-tag" style="background:#EEEDFE;color:#3C3489">49% Rule</span>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num" style="background:#FCEBEB;color:#791F1F">2</div>
+          <div class="step-body">
+            <div class="step-title">ต่างชาติซื้อบ้าน / ที่ดินไม่ได้โดยตรง</div>
+            <div class="step-desc">ทางออกที่ถูกกฎหมาย: ① ตั้งบริษัทไทย (51% Thai) ② แต่งงานกับคนไทย (ที่ดินยังถือในชื่อคู่สมรสไทย) ③ ซื้อเป็น Leasehold 30 ปี</div>
+            <span class="step-tag" style="background:#FCEBEB;color:#791F1F">ข้อจำกัดกฎหมาย</span>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num" style="background:#FAEEDA;color:#633806">3</div>
+          <div class="step-body">
+            <div class="step-title">FET Form (FETF) — บังคับสำหรับต่างชาติ</div>
+            <div class="step-desc">ต้องโอนเงินมาจากต่างประเทศในสกุลเงินต่างชาติและขอ FETF จากธนาคารไทย ต้องยื่นวันโอนที่กรมที่ดิน</div>
+            <span class="step-tag" style="background:#FAEEDA;color:#633806">FETF</span>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num" style="background:#E1F5EE;color:#085041">4</div>
+          <div class="step-body">
+            <div class="step-title">ชื่อในโฉนด — Transliteration</div>
+            <div class="step-desc">ชื่อต่างชาติในโฉนดต้องทับศัพท์ภาษาไทยให้ตรงกับ Passport ทุกตัวอักษร ตรวจก่อนวันโอนเสมอ</div>
+            <span class="step-tag" style="background:#E1F5EE;color:#085041">ชื่อในโฉนด</span>
+          </div>
+        </div>
+      </div>
+      <div class="warn-sm"><strong>แจ้งลูกค้าต่างชาติทุกครั้ง:</strong> ถ้าโควต้า 49% เต็ม ต่างชาติซื้อ Freehold คอนโดในโครงการนั้นไม่ได้ — ต้องแจ้งก่อนลูกค้าตัดสินใจ ไม่ใช่วันโอน</div>
+    </div>
+    <div class="buyer-sec" id="foreign-docs">
+      <div class="doc-grid" style="margin-top:0">
+        <div class="doc-item"><i class="ti ti-plane" style="color:#3C3489;font-size:16px" aria-hidden="true"></i>Passport ต้นฉบับ + สำเนา</div>
+        <div class="doc-item"><i class="ti ti-file-dollar" style="color:#3C3489;font-size:16px" aria-hidden="true"></i>FET Form (FETF) จากธนาคารไทย</div>
+        <div class="doc-item"><i class="ti ti-stamp" style="color:#3C3489;font-size:16px" aria-hidden="true"></i>Visa / Non-immigrant (ถ้ามี)</div>
+        <div class="doc-item"><i class="ti ti-writing" style="color:#3C3489;font-size:16px" aria-hidden="true"></i>POA แปลรับรองถ้าใช้ตัวแทน</div>
+        <div class="doc-item"><i class="ti ti-building" style="color:#3C3489;font-size:16px" aria-hidden="true"></i>หนังสือรับรองโควต้าต่างชาติ</div>
+        <div class="doc-item"><i class="ti ti-language" style="color:#3C3489;font-size:16px" aria-hidden="true"></i>ทับศัพท์ชื่อ (ตรวจกับ Passport)</div>
+      </div>
+      <div class="info-sm"><strong>FETF Tips:</strong> ถ้าแบ่งโอนหลายครั้งต้องทำ FETF ทุกครั้ง และยอดรวมต้องไม่น้อยกว่าราคาซื้อ</div>
+    </div>
+  </div>
+</div>
+
+<!-- MODULE: Deposit -->
+<div class="module-card" id="m-deposit">
+  <div class="mc-header" onclick="tog('deposit')">
+    <div class="mc-icon" style="background:#FAEEDA"><i class="ti ti-coin" style="color:#633806" aria-hidden="true"></i></div>
+    <div class="mc-info">
+      <div class="mc-title">กฎมัดจำ — Deposit Rules</div>
+      <div class="mc-sub">เงื่อนไขมัดจำ บทปรับ และสัญญาที่ถูกต้อง</div>
+    </div>
+    <div class="mc-right">
+      <span class="mc-status status-new">ใหม่</span>
+      <i class="ti ti-chevron-down mc-chevron" id="chev-deposit" aria-hidden="true"></i>
+    </div>
+  </div>
+  <div class="mc-body" id="body-deposit">
+    <div class="step-list">
+      <div class="step-item">
+        <div class="step-num" style="background:#FAEEDA;color:#633806">1</div>
+        <div class="step-body"><div class="step-title">จำนวนมัดจำที่นิยม</div><div class="step-desc">ทั่วไป 1–3% ของราคาขาย หรือตกลงกันเป็นจำนวนคงที่ บ้านหรูอาจมัดจำ 5–10%</div></div>
+      </div>
+      <div class="step-item">
+        <div class="step-num" style="background:#FCEBEB;color:#791F1F">2</div>
+        <div class="step-body"><div class="step-title">ผู้ซื้อผิดนัด — เสียมัดจำ</div><div class="step-desc">ถ้าผู้ซื้อไม่ไปโอนตามกำหนดโดยไม่มีเหตุสมควร ผู้ขายริบมัดจำได้ทั้งจำนวนโดยไม่ต้องฟ้องศาล</div></div>
+      </div>
+      <div class="step-item">
+        <div class="step-num" style="background:#FCEBEB;color:#791F1F">3</div>
+        <div class="step-body"><div class="step-title">ผู้ขายผิดนัด — คืนมัดจำ 2 เท่า</div><div class="step-desc">ถ้าผู้ขายผิดสัญญา ต้องคืนเงินมัดจำพร้อมค่าปรับเท่ากับจำนวนมัดจำ (รวม 2x)</div></div>
+      </div>
+      <div class="step-item">
+        <div class="step-num" style="background:#E1F5EE;color:#085041">4</div>
+        <div class="step-body"><div class="step-title">สัญญามัดจำที่ดี ต้องระบุ</div><div class="step-desc">ราคาขายจริง · จำนวนมัดจำ · วันโอน · เงื่อนไขกู้ธนาคารไม่ผ่าน · บทปรับทั้งสองฝ่าย · รายการสิ่งที่รวมในการขาย · ลายเซ็น + พยาน</div></div>
+      </div>
+    </div>
+    <div class="good-sm"><strong>เคล็ดลับ:</strong> ระบุเงื่อนไข "ถ้าธนาคารไม่อนุมัติสินเชื่อ" ให้ชัดเจนว่าจะคืนมัดจำหรือไม่ เพื่อป้องกันข้อพิพาทภายหลัง</div>
+  </div>
+</div>
+
+</div>
+
+<script>
+const opened={};
+function tog(id){
+  const body=document.getElementById('body-'+id);
+  const chev=document.getElementById('chev-'+id);
+  const card=document.getElementById('m-'+id);
+  const isOpen=body.classList.contains('show');
+  body.classList.toggle('show',!isOpen);
+  if(chev)chev.classList.toggle('open',!isOpen);
+  if(card)card.classList.toggle('active',!isOpen);
+  if(!isOpen)opened[id]=true;
+  updateProg();
+}
+function bsw(module,sec,el){
+  document.querySelectorAll('#body-'+module+' .buyer-sec').forEach(s=>s.classList.remove('show'));
+  document.querySelectorAll('#body-'+module+' .btab').forEach(b=>b.classList.remove('on'));
+  document.getElementById(module+'-'+sec).classList.add('show');
+  el.classList.add('on');
+}
+function updateProg(){
+  const total=4;
+  const done=Object.keys(opened).length;
+  const pct=Math.round(done/total*100);
+  document.getElementById('prog-fill').style.width=pct+'%';
+  document.getElementById('prog-txt').textContent=done+' / '+total+' โมดูล';
+}
+</script>

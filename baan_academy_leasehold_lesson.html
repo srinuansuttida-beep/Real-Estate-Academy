@@ -1,0 +1,320 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.app{font-family:var(--font-sans);color:var(--color-text-primary);padding:1rem 0}
+.lh{background:#3B6D11;border-radius:var(--border-radius-lg);padding:16px 20px;margin-bottom:1rem;display:flex;align-items:center;justify-content:space-between}
+.lh-mod{font-size:11px;color:#97C459;margin-bottom:4px}
+.lh-title{font-size:17px;font-weight:500;color:#fff}
+.lh-sub{font-size:12px;color:#C0DD97;margin-top:3px}
+.lh-badge{background:#EAF3DE;color:#27500A;font-size:11px;padding:3px 10px;border-radius:var(--border-radius-md);font-weight:500}
+.tabs{display:flex;gap:6px;margin-bottom:1rem;flex-wrap:wrap}
+.tab{padding:7px 14px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);font-size:13px;cursor:pointer;background:var(--color-background-primary);color:var(--color-text-secondary)}
+.tab.on{background:#3B6D11;color:#fff;border-color:#3B6D11}
+.tab:hover:not(.on){background:var(--color-background-secondary)}
+.sec{display:none}.sec.show{display:block}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:16px;margin-bottom:10px}
+.ct{font-size:14px;font-weight:500;margin-bottom:12px}
+.dr{display:flex;gap:12px;margin-bottom:10px;align-items:flex-start}
+.di{width:36px;height:36px;border-radius:var(--border-radius-md);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.di.g{background:#EAF3DE}.di.a{background:#FAEEDA}.di.p{background:#EEEDFE}.di.r{background:#FCEBEB}
+.dt{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.dd{font-size:12.5px;color:var(--color-text-secondary);line-height:1.6;margin-top:2px}
+.warn{background:#FCEBEB;border:0.5px solid #F09595;border-radius:var(--border-radius-md);padding:10px 14px;font-size:12.5px;color:#501313;margin-bottom:10px;line-height:1.6}
+.warn strong{font-weight:500}
+.info{background:#EAF3DE;border:0.5px solid #97C459;border-radius:var(--border-radius-md);padding:10px 14px;font-size:12.5px;color:#173404;margin-bottom:10px;line-height:1.6}
+.info strong{font-weight:500}
+.good{background:#FAEEDA;border:0.5px solid #EF9F27;border-radius:var(--border-radius-md);padding:10px 14px;font-size:12.5px;color:#412402;margin-bottom:10px;line-height:1.6}
+.good strong{font-weight:500}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.cmp-card{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:12px}
+.cmp-head{font-size:13px;font-weight:500;margin-bottom:8px;padding-bottom:6px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.cmp-row{display:flex;justify-content:space-between;gap:6px;margin-bottom:5px;font-size:12px}
+.cmp-lbl{color:var(--color-text-secondary)}
+.cmp-val{font-weight:500;color:var(--color-text-primary);text-align:right}
+.flow{display:flex;align-items:center;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.fb{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:8px 10px;font-size:12px;text-align:center;flex:1;min-width:78px}
+.fb .fn{font-size:11px;color:var(--color-text-secondary);margin-bottom:3px}
+.fb .fl{font-size:12px;font-weight:500;color:var(--color-text-primary);line-height:1.4}
+.fa{color:var(--color-text-secondary);font-size:16px;flex-shrink:0}
+.fee-box{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:14px;margin-bottom:10px}
+.fee-title{font-size:12px;color:var(--color-text-secondary);margin-bottom:8px;font-weight:500}
+.fee-row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px}
+.fee-lbl{color:var(--color-text-secondary)}
+.fee-val{font-weight:500;color:var(--color-text-primary)}
+.fee-div{border:none;border-top:0.5px solid var(--color-border-tertiary);margin:8px 0}
+.fee-total{display:flex;justify-content:space-between;font-size:14px;font-weight:500}
+.fee-tv{color:#3B6D11}
+.sbg{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);overflow:hidden;border:0.5px solid var(--color-border-tertiary);margin-bottom:10px}
+.stop{background:#3B6D11;padding:9px 14px;display:flex;justify-content:space-between;align-items:center}
+.stop span{color:#C0DD97;font-size:12px;font-weight:500}
+.sep{background:#27500A;color:#97C459;font-size:11px;padding:2px 8px;border-radius:var(--border-radius-md)}
+.stage{height:158px;position:relative;background:#f0f8f0;overflow:hidden;border-bottom:0.5px solid var(--color-border-tertiary)}
+.sfloor{position:absolute;bottom:0;left:0;right:0;height:34px;background:#d4c9a8;border-top:2px solid #b8a87a}
+.sdesk{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);width:110px;height:16px;background:#b8a87a;border-radius:3px}
+.ch{position:absolute;bottom:50px;display:flex;flex-direction:column;align-items:center}
+.chl{left:55px}.chr{right:55px}
+.chh{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;margin-bottom:2px}
+.chb{width:30px;height:40px;border-radius:14px 14px 6px 6px}
+.chn{font-size:10px;color:var(--color-text-secondary);margin-top:3px}
+.bub{position:absolute;background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:8px;padding:7px 10px;font-size:11.5px;max-width:148px;line-height:1.5;color:var(--color-text-primary);opacity:0;transition:opacity 0.3s;pointer-events:none}
+.bubl{bottom:105px;left:86px}
+.bubr{bottom:105px;right:86px;text-align:right}
+.bub.show{opacity:1}
+.bubl::after,.bubr::after{content:'';position:absolute;bottom:-6px;width:8px;height:8px;background:var(--color-background-primary);border-right:0.5px solid var(--color-border-secondary);border-bottom:0.5px solid var(--color-border-secondary);transform:rotate(45deg)}
+.bubl::after{left:12px}.bubr::after{right:12px}
+.subbar{background:#111;color:#fff;padding:8px 14px;font-size:12.5px;min-height:38px;text-align:center;line-height:1.5}
+.spk{font-weight:500;margin-right:4px}
+.spk.b{color:#C0DD97}.spk.a{color:#97C459}
+.sctrl{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--color-background-primary);border-top:0.5px solid var(--color-border-tertiary)}
+.splay{width:32px;height:32px;border-radius:50%;border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;flex-shrink:0}
+.splay:hover{background:var(--color-background-secondary)}
+.sprog{flex:1;height:4px;background:var(--color-background-secondary);border-radius:2px}
+.sfill{height:4px;background:#3B6D11;border-radius:2px;width:0%;transition:width 0.2s}
+.stime{font-size:11px;color:var(--color-text-secondary);min-width:32px;text-align:right}
+.tip{padding:10px 14px;border-top:0.5px solid var(--color-border-tertiary);background:var(--color-background-primary)}
+.tiplbl{font-size:11px;color:#3B6D11;font-weight:500;margin-bottom:3px}
+.tiptxt{font-size:12px;color:var(--color-text-secondary);line-height:1.6}
+.qcard{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px;margin-bottom:10px}
+.qnum{font-size:11px;color:var(--color-text-secondary);margin-bottom:5px}
+.qtxt{font-size:13.5px;font-weight:500;margin-bottom:10px;line-height:1.5}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{text-align:left;padding:9px 12px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);font-size:12.5px;color:var(--color-text-primary);cursor:pointer;line-height:1.5}
+.opt:hover:not(:disabled){background:var(--color-background-secondary)}
+.opt.ok{background:#E1F5EE;border-color:#1D9E75;color:#04342C}
+.opt.no{background:#FCEBEB;border-color:#E24B4A;color:#501313}
+.fb2{margin-top:8px;padding:8px 10px;border-radius:var(--border-radius-md);font-size:12px;line-height:1.5}
+.fb2.ok{background:#E1F5EE;color:#04342C}
+.fb2.no{background:#FCEBEB;color:#501313}
+.nxt{display:block;width:100%;padding:9px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);font-size:13px;font-weight:500;color:var(--color-text-primary);cursor:pointer;margin-top:8px;text-align:center}
+.nxt:hover{background:var(--color-background-secondary)}
+.scwrap{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:20px;text-align:center;margin-top:1rem}
+.scbig{font-size:40px;font-weight:500;color:var(--color-text-primary);margin:8px 0}
+.scmsg{font-size:13px;color:var(--color-text-secondary);margin-top:8px}
+.rtry{display:inline-block;padding:9px 20px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);font-size:13px;font-weight:500;color:var(--color-text-primary);cursor:pointer;margin-top:12px}
+.ch.talk{animation:bob 0.5s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+</style>
+
+<h2 class="sr-only">บทเรียน Baan Academy: Leasehold Transfer การโอนสิทธิการเช่าระยะยาว พร้อม scenario และแบบทดสอบ</h2>
+
+<div class="app">
+
+<div class="lh">
+  <div>
+    <div class="lh-mod">Baan Academy · หมวดการขาย</div>
+    <div class="lh-title">Leasehold Transfer — โอนสิทธิ์เช่าระยะยาว</div>
+    <div class="lh-sub">การซื้อขายสิทธิ์เช่า 30 ปีในอสังหาฯ ไทย</div>
+  </div>
+  <span class="lh-badge">Sale Module</span>
+</div>
+
+<div class="tabs">
+  <button class="tab on" onclick="sw('theory',this)"><i class="ti ti-book" aria-hidden="true"></i> ทฤษฎี</button>
+  <button class="tab" onclick="sw('compare',this)"><i class="ti ti-scale" aria-hidden="true"></i> Freehold vs Leasehold</button>
+  <button class="tab" onclick="sw('flow',this)"><i class="ti ti-route" aria-hidden="true"></i> ขั้นตอน</button>
+  <button class="tab" onclick="sw('scene',this)"><i class="ti ti-player-play" aria-hidden="true"></i> Scenario</button>
+  <button class="tab" onclick="sw('quiz',this)"><i class="ti ti-pencil" aria-hidden="true"></i> Quiz</button>
+</div>
+
+<div id="s-theory" class="sec show">
+  <div class="card">
+    <div class="ct">Leasehold คืออะไร?</div>
+    <div class="dr">
+      <div class="di g"><i class="ti ti-building" style="color:#27500A;font-size:18px" aria-hidden="true"></i></div>
+      <div><div class="dt">สิทธิการเช่าระยะยาว (Leasehold)</div><div class="dd">ผู้ซื้อได้สิทธิ์ครอบครองและใช้ประโยชน์อสังหาฯ สูงสุด 30 ปี ตามกฎหมายไทย (ป.พ.พ. มาตรา 540) โดยที่ดินและอาคารยังเป็นของเจ้าของเดิม กรรมสิทธิ์ไม่โอน</div></div>
+    </div>
+    <div class="dr">
+      <div class="di a"><i class="ti ti-arrows-exchange" style="color:#633806;font-size:18px" aria-hidden="true"></i></div>
+      <div><div class="dt">Leasehold Transfer คืออะไร?</div><div class="dd">เมื่อผู้ถือ leasehold ต้องการขายสิทธิ์ต่อให้คนอื่นก่อนหมดอายุ เรียกว่า "โอนสิทธิ์เช่า" ผู้ซื้อรับช่วงสิทธิ์ที่เหลืออยู่ และต้องได้รับความยินยอมจากเจ้าของที่ดิน</div></div>
+    </div>
+    <div class="dr">
+      <div class="di p"><i class="ti ti-file-certificate" style="color:#3C3489;font-size:18px" aria-hidden="true"></i></div>
+      <div><div class="dt">ต้องจดทะเบียนที่กรมที่ดิน</div><div class="dd">สัญญาเช่าเกิน 3 ปีต้องจดทะเบียน มิฉะนั้นบังคับได้แค่ 3 ปี การโอน leasehold ก็ต้องจดทะเบียนใหม่ด้วย ค่าธรรมเนียม 1.1% ของมูลค่าค่าเช่าตลอดสัญญา</div></div>
+    </div>
+    <div class="dr">
+      <div class="di r"><i class="ti ti-alert-triangle" style="color:#791F1F;font-size:18px" aria-hidden="true"></i></div>
+      <div><div class="dt">ข้อจำกัดสำคัญ</div><div class="dd">เมื่อหมดอายุ 30 ปี สิทธิ์หมดทันที เจ้าของที่ดินไม่จำเป็นต้องต่อให้ อาคารที่ผู้เช่าสร้างบนที่ดินอาจตกเป็นของเจ้าของที่ดิน ขึ้นอยู่กับเงื่อนไขในสัญญา</div></div>
+    </div>
+  </div>
+  <div class="warn"><strong>นายหน้าต้องแจ้งผู้ซื้อให้ชัดเจน:</strong> Leasehold ไม่ใช่การซื้อกรรมสิทธิ์ — ผู้ซื้อ "เช่า" ระยะยาว ไม่ใช่ "เป็นเจ้าของ" เมื่อหมด 30 ปีสิทธิ์หมด ธนาคารบางแห่งไม่ปล่อยสินเชื่อ leasehold หรือปล่อยในวงเงินต่ำกว่า freehold</div>
+  <div class="info"><strong>พบบ่อยในไทยที่ไหน?</strong><br>· คอนโดในพื้นที่ที่ดินราชพัสดุหรือที่สาธารณะ (เช่น ริมทะเล หัวหิน พัทยา)<br>· โครงการที่เจ้าของที่ดินเป็นนิติบุคคลและขายในรูปแบบ leasehold เท่านั้น<br>· ต่างชาติที่ซื้อคอนโดในรูป leasehold แทนการถือ freehold</div>
+</div>
+
+<div id="s-compare" class="sec">
+  <div class="card">
+    <div class="ct">Freehold vs Leasehold — เปรียบเทียบ</div>
+    <div class="cmp">
+      <div class="cmp-card" style="border-color:#639922">
+        <div class="cmp-head" style="color:#27500A"><i class="ti ti-crown" style="font-size:14px;margin-right:5px" aria-hidden="true"></i>Freehold (โฉนด)</div>
+        <div class="cmp-row"><span class="cmp-lbl">กรรมสิทธิ์</span><span class="cmp-val">เป็นของผู้ซื้อ</span></div>
+        <div class="cmp-row"><span class="cmp-lbl">ระยะเวลา</span><span class="cmp-val">ไม่จำกัด / ตลอดไป</span></div>
+        <div class="cmp-row"><span class="cmp-lbl">ขายต่อ</span><span class="cmp-val">ได้เต็มสิทธิ์</span></div>
+        <div class="cmp-row"><span class="cmp-lbl">กู้แบงก์</span><span class="cmp-val">เต็มวงเงิน</span></div>
+        <div class="cmp-row"><span class="cmp-lbl">ต่างชาติ</span><span class="cmp-val">คอนโดได้ 49%</span></div>
+        <div class="cmp-row"><span class="cmp-lbl">ราคา</span><span class="cmp-val">สูงกว่า</span></div>
+      </div>
+      <div class="cmp-card">
+        <div class="cmp-head" style="color:var(--color-text-secondary)"><i class="ti ti-clock" style="font-size:14px;margin-right:5px" aria-hidden="true"></i>Leasehold (สิทธิ์เช่า)</div>
+        <div class="cmp-row"><span class="cmp-lbl">กรรมสิทธิ์</span><span class="cmp-val">ยังเป็นของเจ้าของเดิม</span></div>
+        <div class="cmp-row"><span class="cmp-lbl">ระยะเวลา</span><span class="cmp-val">สูงสุด 30 ปี</span></div>
+        <div class="cmp-row"><span class="cmp-lbl">ขายต่อ</span><span class="cmp-val">โอนสิทธิ์ได้ (ถ้าระบุ)</span></div>
+        <div class="cmp-row"><span class="cmp-lbl">กู้แบงก์</span><span class="cmp-val">บางแห่ง/วงเงินต่ำ</span></div>
+        <div class="cmp-row"><span class="cmp-lbl">ต่างชาติ</span><span class="cmp-val">ซื้อได้ไม่จำกัดสัดส่วน</span></div>
+        <div class="cmp-row"><span class="cmp-lbl">ราคา</span><span class="cmp-val">ต่ำกว่า freehold</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ct">ค่าใช้จ่ายวันจดทะเบียน leasehold</div>
+    <div class="fee-box">
+      <div class="fee-title">ตัวอย่าง: ค่าเช่า 30,000 บ./เดือน × 30 ปี</div>
+      <div class="fee-row"><span class="fee-lbl">ค่าเช่าตลอดสัญญา</span><span class="fee-val">10,800,000 บ.</span></div>
+      <div class="fee-row"><span class="fee-lbl">ค่าจดทะเบียน 1.1%</span><span class="fee-val">118,800 บ.</span></div>
+      <div class="fee-row"><span class="fee-lbl">อากรแสตมป์ 0.1%</span><span class="fee-val">10,800 บ.</span></div>
+      <div class="fee-div"></div>
+      <div class="fee-total"><span>ค่าธรรมเนียมรวม</span><span class="fee-tv">129,600 บ.</span></div>
+    </div>
+  </div>
+  <div class="good"><strong>เคล็ดลับ:</strong> ผู้ซื้อต่างชาตินิยม leasehold เพราะซื้อได้ไม่จำกัดสัดส่วน ต่างจาก freehold คอนโดที่ต่างชาติซื้อรวมกันได้ไม่เกิน 49% ของโครงการ นายหน้าที่รับลูกค้าต่างชาติต้องเข้าใจจุดนี้</div>
+</div>
+
+<div id="s-flow" class="sec">
+  <div class="card">
+    <div class="ct">ขั้นตอนโอน Leasehold อย่างถูกต้อง</div>
+    <div class="flow">
+      <div class="fb"><div class="fn">1</div><div class="fl">ตรวจสัญญา leasehold เดิม</div></div>
+      <div class="fa">›</div>
+      <div class="fb"><div class="fn">2</div><div class="fl">ยืนยันโอนสิทธิ์ได้</div></div>
+      <div class="fa">›</div>
+      <div class="fb"><div class="fn">3</div><div class="fl">เจ้าของที่ดินยินยอม</div></div>
+      <div class="fa">›</div>
+      <div class="fb"><div class="fn">4</div><div class="fl">ตกลงราคาโอนสิทธิ์</div></div>
+    </div>
+    <div class="flow">
+      <div class="fb"><div class="fn">5</div><div class="fl">ทนายตรวจสัญญา</div></div>
+      <div class="fa">›</div>
+      <div class="fb"><div class="fn">6</div><div class="fl">นัดจดทะเบียนที่ดิน</div></div>
+      <div class="fa">›</div>
+      <div class="fb"><div class="fn">7</div><div class="fl">ชำระค่าธรรมเนียม</div></div>
+      <div class="fa">›</div>
+      <div class="fb"><div class="fn">8</div><div class="fl">รับสัญญาใหม่</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ct">สิ่งที่นายหน้าต้องตรวจก่อนรับงาน leasehold</div>
+    <div class="dr">
+      <div class="di g"><i class="ti ti-file-text" style="color:#27500A;font-size:18px" aria-hidden="true"></i></div>
+      <div><div class="dt">ตรวจสัญญาต้นฉบับ</div><div class="dd">มีข้อกำหนดโอนสิทธิ์ไหม? เหลืออายุกี่ปี? เงื่อนไขต่อสัญญาหลังครบ 30 ปีเป็นยังไง?</div></div>
+    </div>
+    <div class="dr">
+      <div class="di a"><i class="ti ti-home-check" style="color:#633806;font-size:18px" aria-hidden="true"></i></div>
+      <div><div class="dt">ตรวจทะเบียนที่กรมที่ดิน</div><div class="dd">Leasehold ที่จดทะเบียนถูกต้องจะมีหมายเหตุในโฉนดของเจ้าของ ตรวจได้ที่สำนักงานที่ดิน</div></div>
+    </div>
+    <div class="dr">
+      <div class="di p"><i class="ti ti-users" style="color:#3C3489;font-size:18px" aria-hidden="true"></i></div>
+      <div><div class="dt">แนะนำให้ผู้ซื้อใช้ทนาย</div><div class="dd">Leasehold มีความซับซ้อนทางกฎหมายสูง นายหน้าควรแนะนำให้ผู้ซื้อใช้ทนายตรวจสัญญาก่อนเซ็นทุกครั้ง</div></div>
+    </div>
+  </div>
+  <div class="warn"><strong>ข้อผิดพลาดที่พบบ่อย:</strong> นายหน้าบางรายบอกผู้ซื้อว่า "ต่ออายุได้อีก 30 ปี" โดยไม่มีเงื่อนไขในสัญญารองรับ — นี่คือการให้ข้อมูลเท็จ ต้องดูในสัญญาจริงก่อนแจ้งลูกค้าเสมอ</div>
+</div>
+
+<div id="s-scene" class="sec">
+  <div class="sbg">
+    <div class="stop"><span class="sep">SCENARIO</span><span>ลูกค้าต่างชาติสนใจคอนโด leasehold ในหัวหิน</span></div>
+    <div class="stage">
+      <div class="sfloor"></div>
+      <div class="sdesk"></div>
+      <div class="ch chl" id="ch-b">
+        <div class="chh" style="background:#C0DD97;color:#173404">ไบร์</div>
+        <div class="chb" style="background:#639922"></div>
+        <div class="chn">Brian (ผู้ซื้อ)</div>
+      </div>
+      <div class="ch chr" id="ch-a">
+        <div class="chh" style="background:#97C459;color:#173404">ส้ม</div>
+        <div class="chb" style="background:#3B6D11"></div>
+        <div class="chn">ส้ม (นายหน้า)</div>
+      </div>
+      <div class="bub bubl" id="bub-b"></div>
+      <div class="bub bubr" id="bub-a"></div>
+    </div>
+    <div class="subbar" id="sc-sub"><span style="color:#97C459;font-size:12px">กด ▶ เพื่อดู scenario</span></div>
+    <div class="sctrl">
+      <button class="splay" id="sc-btn" onclick="scTog()" aria-label="เล่น/หยุด">▶</button>
+      <div class="sprog"><div class="sfill" id="sc-prog"></div></div>
+      <span class="stime" id="sc-time">0:00</span>
+    </div>
+    <div class="tip">
+      <div class="tiplbl">เทคนิค</div>
+      <div class="tiptxt" id="tip-txt">กดเล่นเพื่อดูเทคนิคนายหน้า</div>
+    </div>
+  </div>
+</div>
+
+<div id="s-quiz" class="sec">
+  <div id="qwrap"></div>
+  <div id="qscore" style="display:none"></div>
+</div>
+
+</div>
+
+<script>
+function sw(id,el){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('show'));
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));
+  document.getElementById('s-'+id).classList.add('show');
+  el.classList.add('on');
+  if(id==='quiz'&&!qi){initQ();}
+}
+
+const lines=[
+  {w:'b',b:'This condo is leasehold\nWhat does that mean exactly?',sub:'Brian: This condo is leasehold — What does that mean exactly?',tip:'ผู้ซื้อต่างชาติมักไม่เข้าใจ leasehold — นายหน้าต้องอธิบายให้ชัดเจนก่อนทุกอย่าง',dur:3400},
+  {w:'a',b:'Leasehold หมายถึงสิทธิ์เช่า\n30 ปีค่ะ ที่ดินยังเป็นของเจ้าของ',sub:'ส้ม: Leasehold คือสิทธิ์เช่า 30 ปีค่ะ คุณได้สิทธิ์อยู่อาศัย แต่ที่ดินยังเป็นของโครงการ',tip:'อธิบายความต่างจาก freehold ทันที อย่าให้ผู้ซื้อเข้าใจผิดว่าได้กรรมสิทธิ์',dur:3800},
+  {w:'b',b:'After 30 years\ncan I renew the lease?',sub:'Brian: After 30 years can I renew the lease? Or do I lose everything?',tip:'คำถามที่ต้องตอบตรงๆ — ห้ามสัญญาเกินความจริงโดยไม่มีสัญญารองรับ',dur:3200},
+  {w:'a',b:'ในสัญญาระบุต่อได้อีก 30 ปีค่ะ\nหนูให้ทนายตรวจยืนยันแล้ว',sub:'ส้ม: สัญญาระบุต่อได้อีก 30 ปีค่ะ แต่หนูแนะนำให้ทนายของคุณตรวจสัญญาอีกทีนะคะ',tip:'อ้างอิงสัญญาจริงเสมอ และแนะนำทนาย — ปกป้องทั้งผู้ซื้อและตัวนายหน้าเอง',dur:3800},
+  {w:'b',b:'Can I get a bank loan\nfor leasehold property?',sub:'Brian: Can I get a bank loan for a leasehold property in Thailand?',tip:'ต้องรู้ข้อจำกัดของสินเชื่อ leasehold — ข้อมูลนี้สำคัญมากสำหรับลูกค้าต่างชาติ',dur:3200},
+  {w:'a',b:'ธนาคารไทยบางแห่งปล่อยกู้ค่ะ\nแต่วงเงินต่ำกว่า freehold',sub:'ส้ม: ธนาคารไทยบางแห่งปล่อยกู้ leasehold ได้ค่ะ แต่วงเงินต่ำกว่า freehold หนูแนะนำให้เปรียบเทียบก่อนนะคะ',tip:'ให้ข้อมูลครบถ้วนทั้งดีและข้อจำกัด — ผู้ซื้อตัดสินใจได้อย่างมีข้อมูล',dur:3800},
+];
+let sp=false,sel=0,stmr=null,scur=-1,sdur=lines.reduce((a,l)=>a+l.dur,0);
+function scTog(){
+  if(sp){clearInterval(stmr);sp=false;document.getElementById('sc-btn').textContent='▶';document.getElementById('ch-b').classList.remove('talk');document.getElementById('ch-a').classList.remove('talk');}
+  else{if(sel>=sdur)sel=0;sp=true;document.getElementById('sc-btn').textContent='⏸';stmr=setInterval(scTick,100);scShow();}
+}
+function scShow(){
+  let acc=0;
+  for(let i=0;i<lines.length;i++){acc+=lines[i].dur;if(sel<acc){if(i!==scur){scur=i;const l=lines[i];const bb=document.getElementById('bub-b');const ba=document.getElementById('bub-a');const cb=document.getElementById('ch-b');const ca=document.getElementById('ch-a');bb.classList.remove('show');ba.classList.remove('show');cb.classList.remove('talk');ca.classList.remove('talk');if(l.w==='b'){bb.innerHTML=l.b.replace('\n','<br>');bb.classList.add('show');cb.classList.add('talk');document.getElementById('sc-sub').innerHTML=`<span class="spk b">Brian</span>${l.sub.replace('Brian: ','')}`;} else{ba.innerHTML=l.b.replace('\n','<br>');ba.classList.add('show');ca.classList.add('talk');document.getElementById('sc-sub').innerHTML=`<span class="spk a">ส้ม</span>${l.sub.replace('ส้ม: ','')}`;} document.getElementById('tip-txt').textContent=l.tip;}break;}}
+}
+function scTick(){
+  sel+=100;
+  document.getElementById('sc-prog').style.width=Math.min(sel/sdur*100,100)+'%';
+  const s=Math.floor(sel/1000);
+  document.getElementById('sc-time').textContent=Math.floor(s/60)+':'+(s%60<10?'0':'')+s%60;
+  scShow();
+  if(sel>=sdur){clearInterval(stmr);sp=false;document.getElementById('sc-btn').textContent='▶';document.getElementById('ch-b').classList.remove('talk');document.getElementById('ch-a').classList.remove('talk');}
+}
+
+const qs=[
+  {q:'Leasehold ในไทยให้สิทธิ์เช่าสูงสุดกี่ปีตามกฎหมาย?',opts:['10 ปี','30 ปี','50 ปี','99 ปี'],ans:1,ok:'ถูกต้องค่ะ! กฎหมายไทย (ป.พ.พ. มาตรา 540) กำหนดสูงสุด 30 ปี ต่างจากบางประเทศที่ให้ 99 ปี',no:'ยังไม่ใช่ค่ะ กฎหมายไทยกำหนดสูงสุด 30 ปี ถ้าสัญญาเขียน 99 ปี บังคับได้แค่ 30 ปีแรก'},
+  {q:'Leasehold ต่างจาก Freehold ในเรื่องอะไรมากที่สุด?',opts:['ราคาซื้อขาย','กรรมสิทธิ์ — Leasehold ไม่โอนกรรมสิทธิ์ให้ผู้ซื้อ','การเสียภาษี','ขั้นตอนจดทะเบียน'],ans:1,ok:'ถูกต้องค่ะ! นี่คือความต่างหลัก Leasehold = สิทธิ์เช่า ไม่ใช่เจ้าของ Freehold = เจ้าของจริง',no:'ยังไม่ใช่ค่ะ ความต่างที่สำคัญที่สุดคือเรื่องกรรมสิทธิ์ Leasehold ไม่ได้กรรมสิทธิ์'},
+  {q:'ทำไมต่างชาติถึงนิยมซื้อ Leasehold ในไทย?',opts:['ราคาถูกกว่ามาก','ซื้อได้ไม่จำกัดสัดส่วน ต่างจาก Freehold คอนโดที่จำกัด 49%','ได้สิทธิ์มากกว่า Freehold','ไม่ต้องจ่ายภาษี'],ans:1,ok:'ถูกต้องค่ะ! ต่างชาติถือ Leasehold ได้ไม่จำกัด แต่ Freehold คอนโดรวมทุกต่างชาติในโครงการได้ไม่เกิน 49%',no:'ยังไม่ใช่ค่ะ เหตุผลหลักคือสัดส่วนการถือครอง ต่างชาติซื้อ Leasehold ได้ไม่จำกัด'},
+  {q:'นายหน้าบอกลูกค้าว่า "ต่ออายุ leasehold ได้อีก 30 ปีแน่นอน" โดยไม่ตรวจสัญญา ถูกต้องไหม?',opts:['ถูกต้อง เพราะกฎหมายรับรองสิทธิ์นี้','ไม่ถูกต้อง ต้องดูในสัญญาก่อนว่ามีเงื่อนไขต่ออายุจริงไหม','ถูกต้อง เพราะโครงการดีๆ ต่อให้ทุกราย','ไม่เกี่ยวกับนายหน้า เป็นเรื่องของทนาย'],ans:1,ok:'ถูกต้องค่ะ! การสัญญาเกินความจริงโดยไม่มีสัญญารองรับเป็นการให้ข้อมูลเท็จ อาจเป็นความรับผิดทางกฎหมายได้',no:'ยังไม่ใช่ค่ะ นายหน้าต้องอ้างอิงข้อความในสัญญาจริงเสมอ ห้ามสัญญาโดยไม่มีหลักฐาน'},
+  {q:'การจดทะเบียน leasehold ที่กรมที่ดินคิดค่าธรรมเนียมเท่าไหร่?',opts:['0.5% ของราคาซื้อขาย','1.1% ของค่าเช่าตลอดสัญญา','2% ของราคาประเมิน','ฟรี ไม่มีค่าธรรมเนียม'],ans:1,ok:'ถูกต้องค่ะ! ค่าจดทะเบียน leasehold = 1.1% ของค่าเช่าตลอดสัญญา (ค่าเช่า/เดือน × 12 × จำนวนปี)',no:'ยังไม่ใช่ค่ะ ค่าธรรมเนียมจดทะเบียน leasehold คือ 1.1% ของค่าเช่าตลอดอายุสัญญา'},
+];
+let qi=false,qc=0,qs2=0,qa=[];
+function initQ(){qi=true;renderQ();}
+function renderQ(){
+  const w=document.getElementById('qwrap');
+  if(qc>=qs.length){w.innerHTML='';showSc();return;}
+  const q=qs[qc];const done=qa[qc]!==undefined;
+  w.innerHTML=`<div class="qcard"><div class="qnum">ข้อ ${qc+1} / ${qs.length}</div><div class="qtxt">${q.q}</div><div class="opts">${q.opts.map((o,i)=>`<button class="opt${done?(i===q.ans?' ok':i===qa[qc]?' no':''):''}" onclick="ansQ(${i})" ${done?'disabled':''}>${String.fromCharCode(65+i)}. ${o}</button>`).join('')}</div>${done?`<div class="fb2 ${qa[qc]===q.ans?'ok':'no'}">${qa[qc]===q.ans?q.ok:q.no}</div>`:''}</div>${done?`<button class="nxt" onclick="nxtQ()">${qc<qs.length-1?'ข้อถัดไป →':'ดูผลคะแนน →'}</button>`:''}`;
+}
+function ansQ(i){if(qa[qc]!==undefined)return;qa[qc]=i;if(i===qs[qc].ans)qs2++;renderQ();}
+function nxtQ(){qc++;renderQ();}
+function showSc(){
+  document.getElementById('qscore').style.display='block';
+  const p=Math.round(qs2/qs.length*100);
+  const m=p===100?'เยี่ยมมากค่ะ! เข้าใจ Leasehold ครบทุกข้อ':p>=80?'เก่งมากค่ะ ทบทวนข้อที่พลาดนะคะ':p>=60?'ดีค่ะ ควรทบทวนเรื่องกรรมสิทธิ์และค่าธรรมเนียม':'อ่านทฤษฎีและดู scenario อีกรอบแล้วทำใหม่นะคะ';
+  document.getElementById('qscore').innerHTML=`<div class="scwrap"><div style="font-size:13px;color:var(--color-text-secondary)">คะแนน</div><div class="scbig">${qs2}/${qs.length}</div><div style="font-size:13px;color:var(--color-text-secondary)">${p}%</div><div class="scmsg">${m}</div><button class="rtry" onclick="rtryQ()">ทำใหม่</button><button class="rtry" style="margin-left:8px" onclick="sendPrompt('ทำบทเรียนขายฝาก (Sale with Right of Redemption) ให้หน่อยค่ะ ↗')">บทเรียนถัดไป: ขายฝาก ↗</button></div>`;
+}
+function rtryQ(){qc=0;qs2=0;qa=[];document.getElementById('qscore').style.display='none';renderQ();}
+</script>

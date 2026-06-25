@@ -1,0 +1,146 @@
+
+<style>
+.wrap { padding: 1rem 0; font-family: var(--font-sans); color: var(--color-text-primary); }
+.section-title { font-size: 15px; font-weight: 500; margin: 0 0 12px; color: var(--color-text-primary); }
+.tax-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); margin-bottom: 10px; overflow: hidden; }
+.tax-header { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 0.5px solid var(--color-border-tertiary); }
+.tax-badge { font-size: 13px; font-weight: 500; padding: 3px 10px; border-radius: var(--border-radius-md); min-width: 52px; text-align: center; }
+.badge-red { background: #FCEBEB; color: #791F1F; }
+.badge-amber { background: #FAEEDA; color: #633806; }
+.badge-teal { background: #E1F5EE; color: #085041; }
+.badge-blue { background: #E6F1FB; color: #0C447C; }
+.badge-gray { background: #F1EFE8; color: #444441; }
+.tax-name { font-size: 14px; font-weight: 500; flex: 1; }
+.tax-who { font-size: 12px; color: var(--color-text-secondary); }
+.tax-body { padding: 10px 16px; display: flex; gap: 12px; flex-wrap: wrap; }
+.tax-detail { flex: 1; min-width: 160px; }
+.detail-label { font-size: 11px; color: var(--color-text-secondary); margin-bottom: 3px; }
+.detail-value { font-size: 13px; color: var(--color-text-primary); }
+.condition-tag { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: var(--border-radius-md); margin-top: 4px; }
+.cond-short { background: #FCEBEB; color: #791F1F; }
+.cond-long { background: #EAF3DE; color: #27500A; }
+.cond-lease { background: #E6F1FB; color: #0C447C; }
+.note-box { background: var(--color-background-secondary); border-left: 3px solid #8b1a1a; border-radius: 0 var(--border-radius-md) var(--border-radius-md) 0; padding: 10px 14px; margin: 14px 0; font-size: 13px; color: var(--color-text-secondary); }
+.note-box strong { color: var(--color-text-primary); font-weight: 500; }
+.warn-box { background: #FAEEDA; border: 0.5px solid #EF9F27; border-radius: var(--border-radius-md); padding: 10px 14px; margin: 14px 0; font-size: 13px; color: #412402; }
+.sum-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+.sum-table th { background: var(--color-background-secondary); padding: 8px 10px; text-align: left; font-weight: 500; border-bottom: 0.5px solid var(--color-border-tertiary); }
+.sum-table td { padding: 8px 10px; border-bottom: 0.5px solid var(--color-border-tertiary); vertical-align: top; }
+.sum-table tr:last-child td { border-bottom: none; }
+.calc-btn { display: block; width: 100%; padding: 10px; background: var(--color-background-primary); border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); font-size: 14px; font-weight: 500; color: var(--color-text-primary); cursor: pointer; margin-top: 14px; text-align: center; }
+.calc-btn:hover { background: var(--color-background-secondary); }
+</style>
+
+<div class="wrap">
+
+<p class="section-title">ค่าใช้จ่ายโอนกรรมสิทธิ์ที่กรมที่ดิน — สรุปแบบไทย</p>
+
+<div class="tax-card">
+  <div class="tax-header">
+    <span class="tax-badge badge-red">2%</span>
+    <span class="tax-name">ค่าธรรมเนียมโอน (Transfer Fee)</span>
+    <span class="tax-who">ผู้ซื้อ + ผู้ขาย</span>
+  </div>
+  <div class="tax-body">
+    <div class="tax-detail">
+      <div class="detail-label">คิดจาก</div>
+      <div class="detail-value">ราคาประเมินกรมที่ดิน หรือราคาขาย — แล้วแต่อย่างใดสูงกว่า</div>
+    </div>
+    <div class="tax-detail">
+      <div class="detail-label">ใครจ่าย</div>
+      <div class="detail-value">นิยมแบ่งครึ่ง ผู้ซื้อ 1% / ผู้ขาย 1% แต่ต่อรองได้</div>
+    </div>
+  </div>
+</div>
+
+<div class="tax-card">
+  <div class="tax-header">
+    <span class="tax-badge badge-amber">3.3%</span>
+    <span class="tax-name">ภาษีธุรกิจเฉพาะ (SBT)</span>
+    <span class="tax-who">ผู้ขาย</span>
+  </div>
+  <div class="tax-body">
+    <div class="tax-detail">
+      <div class="detail-label">เงื่อนไข</div>
+      <div class="detail-value"><span class="condition-tag cond-short">ถือครองน้อยกว่า 5 ปี</span></div>
+    </div>
+    <div class="tax-detail">
+      <div class="detail-label">คิดจาก</div>
+      <div class="detail-value">ราคาประเมิน หรือราคาขาย แล้วแต่สูงกว่า</div>
+    </div>
+    <div class="tax-detail">
+      <div class="detail-label">หมายเหตุ</div>
+      <div class="detail-value">ถ้าติดภาษีนี้ จะ<strong>ไม่ต้องจ่าย</strong>อากรแสตมป์</div>
+    </div>
+  </div>
+</div>
+
+<div class="tax-card">
+  <div class="tax-header">
+    <span class="tax-badge badge-teal">0.5%</span>
+    <span class="tax-name">อากรแสตมป์ (Stamp Duty)</span>
+    <span class="tax-who">ผู้ขาย</span>
+  </div>
+  <div class="tax-body">
+    <div class="tax-detail">
+      <div class="detail-label">เงื่อนไข</div>
+      <div class="detail-value"><span class="condition-tag cond-long">ถือครองมากกว่า 5 ปี หรือมีชื่อในทะเบียนบ้านเกิน 1 ปี</span></div>
+    </div>
+    <div class="tax-detail">
+      <div class="detail-label">คิดจาก</div>
+      <div class="detail-value">ราคาประเมิน หรือราคาขาย แล้วแต่สูงกว่า</div>
+    </div>
+  </div>
+</div>
+
+<div class="tax-card">
+  <div class="tax-header">
+    <span class="tax-badge badge-gray">อัตราก้าวหน้า</span>
+    <span class="tax-name">ภาษีเงินได้หัก ณ ที่จ่าย (WHT)</span>
+    <span class="tax-who">ผู้ขาย</span>
+  </div>
+  <div class="tax-body">
+    <div class="tax-detail">
+      <div class="detail-label">สำหรับบุคคลธรรมดา</div>
+      <div class="detail-value">คิดจากราคาประเมิน × จำนวนปีที่ถือครอง ÷ จำนวนปี → คำนวณแบบอัตราก้าวหน้า</div>
+    </div>
+    <div class="tax-detail">
+      <div class="detail-label">สำหรับนิติบุคคล</div>
+      <div class="detail-value">หัก 1% จากราคาขายหรือราคาประเมิน แล้วแต่สูงกว่า</div>
+    </div>
+  </div>
+</div>
+
+<div class="tax-card">
+  <div class="tax-header">
+    <span class="tax-badge badge-blue">1.1%</span>
+    <span class="tax-name">ค่าจดทะเบียนสัญญาเช่า (Leasehold)</span>
+    <span class="tax-who">กรณีเช่าเท่านั้น</span>
+  </div>
+  <div class="tax-body">
+    <div class="tax-detail">
+      <div class="detail-label">เงื่อนไข</div>
+      <div class="detail-value"><span class="condition-tag cond-lease">สัญญาเช่าระยะยาว 3 ปีขึ้นไป ต้องจดทะเบียนที่กรมที่ดิน</span></div>
+    </div>
+    <div class="tax-detail">
+      <div class="detail-label">คิดจาก</div>
+      <div class="detail-value">ค่าเช่าตลอดสัญญา (ค่าเช่า × จำนวนเดือน)</div>
+    </div>
+  </div>
+</div>
+
+<div class="warn-box">
+  ⚠️ <strong>จุดที่ Google พูดถึงแต่นายหน้าต้องเข้าใจให้ชัด:</strong><br>
+  SBT กับอากรแสตมป์ เก็บ<strong>ไม่พร้อมกัน</strong> — ถ้าติด SBT จะยกเว้นอากรแสตมป์ทันที และในทางกลับกัน ไม่ใช่จ่ายทั้งคู่
+</div>
+
+<div class="note-box">
+  <strong>วันโอนที่กรมที่ดิน — สิ่งที่ต้องเตรียม:</strong><br>
+  • ชำระด้วย <strong>แคชเชียร์เช็ค</strong> จากธนาคารไทย กรมที่ดินไม่รับเงินสดจำนวนมาก<br>
+  • ผู้ซื้อต่างชาติต้องนำ <strong>ฟอร์ม FET (FETF)</strong> มาแสดงว่าโอนเงินมาจากต่างประเทศจริง<br>
+  • ยอดเงินที่เหลือจากการวางมัดจำ ชำระในวันโอนเท่านั้น
+</div>
+
+<button class="calc-btn" onclick="sendPrompt('ช่วยคำนวณค่าโอนให้หน่อยค่ะ โดยใช้ราคาประเมิน ราคาขาย จำนวนปีถือครอง และประเภทผู้ขาย (บุคคล/นิติบุคคล) ↗')">คำนวณค่าโอนของฉัน ↗</button>
+
+</div>

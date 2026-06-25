@@ -1,0 +1,267 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.app{padding:1rem 0;color:var(--color-text-primary)}
+.progress-bar{height:4px;background:var(--color-background-secondary);border-radius:2px;margin-bottom:1.5rem}
+.progress-fill{height:4px;background:#1D9E75;border-radius:2px;transition:width 0.4s}
+.scene-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;margin-bottom:1rem}
+.scene-header{background:#0F6E56;padding:12px 16px;display:flex;align-items:center;gap:10px}
+.scene-header span{color:#9FE1CB;font-size:13px;font-weight:500}
+.scene-label{background:#085041;color:#9FE1CB;font-size:11px;padding:2px 8px;border-radius:var(--border-radius-md)}
+.chat-wrap{padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.bubble{max-width:82%;padding:10px 14px;border-radius:12px;font-size:13.5px;line-height:1.6}
+.bubble.tenant{background:#EEEDFE;color:#26215C;align-self:flex-start;border-bottom-left-radius:3px}
+.bubble.agent{background:#E1F5EE;color:#04342C;align-self:flex-end;border-bottom-right-radius:3px}
+.bubble-label{font-size:11px;color:var(--color-text-secondary);margin-bottom:3px}
+.bubble-label.right{text-align:right}
+.bubble-wrap{display:flex;flex-direction:column}
+.bubble-wrap.right{align-items:flex-end}
+.avatar{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;flex-shrink:0}
+.av-tenant{background:#CECBF6;color:#3C3489}
+.av-agent{background:#9FE1CB;color:#085041}
+.row-bubble{display:flex;gap:8px;align-items:flex-end}
+.row-bubble.right{flex-direction:row-reverse}
+.tip-box{background:#FAEEDA;border:0.5px solid #EF9F27;border-radius:var(--border-radius-md);padding:10px 14px;margin:0 16px 14px;font-size:12.5px;color:#412402}
+.tip-box strong{font-weight:500}
+.quiz-section{margin-top:1rem}
+.q-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:16px;margin-bottom:10px}
+.q-num{font-size:11px;color:var(--color-text-secondary);margin-bottom:6px}
+.q-text{font-size:14px;font-weight:500;margin-bottom:12px;line-height:1.5}
+.options{display:flex;flex-direction:column;gap:7px}
+.opt-btn{text-align:left;padding:10px 13px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);font-size:13px;color:var(--color-text-primary);cursor:pointer;line-height:1.5;transition:background 0.15s}
+.opt-btn:hover:not(:disabled){background:var(--color-background-secondary)}
+.opt-btn.correct{background:#E1F5EE;border-color:#1D9E75;color:#04342C}
+.opt-btn.wrong{background:#FCEBEB;border-color:#E24B4A;color:#501313}
+.opt-btn.reveal{background:#E1F5EE;border-color:#1D9E75;color:#04342C;opacity:0.7}
+.feedback{margin-top:8px;padding:8px 12px;border-radius:var(--border-radius-md);font-size:12.5px;line-height:1.5}
+.fb-correct{background:#E1F5EE;color:#04342C}
+.fb-wrong{background:#FCEBEB;color:#501313}
+.score-card{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:20px;text-align:center;margin-top:1rem}
+.score-num{font-size:36px;font-weight:500;color:var(--color-text-primary);margin:8px 0}
+.score-label{font-size:13px;color:var(--color-text-secondary)}
+.score-msg{font-size:14px;margin-top:10px;color:var(--color-text-primary)}
+.next-btn{display:block;width:100%;margin-top:1rem;padding:11px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);font-size:14px;font-weight:500;color:var(--color-text-primary);cursor:pointer}
+.next-btn:hover{background:var(--color-background-secondary)}
+.retry-btn{display:inline-block;padding:10px 24px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);font-size:14px;font-weight:500;color:var(--color-text-primary);cursor:pointer;margin-top:12px}
+.section-label{font-size:12px;font-weight:500;color:var(--color-text-secondary);letter-spacing:0.5px;margin-bottom:8px;text-transform:uppercase}
+</style>
+
+<h2 class="sr-only">บทเรียนสถานการณ์จำลอง: ผู้เช่าต้องการต่อรองค่าเช่า พร้อมแบบทดสอบ</h2>
+
+<div class="app">
+
+<div class="progress-bar"><div class="progress-fill" id="prog" style="width:0%"></div></div>
+
+<p class="section-label">สถานการณ์จำลอง</p>
+
+<div class="scene-card">
+  <div class="scene-header">
+    <span class="scene-label">SCENE</span>
+    <span>คอนโดสีลม ราคาเปิด 22,000 บาท/เดือน — ผู้เช่าต้องการต่อรอง</span>
+  </div>
+  <div class="chat-wrap">
+
+    <div class="bubble-wrap">
+      <div class="bubble-label">ผู้เช่า — คุณวิชัย</div>
+      <div class="row-bubble">
+        <div class="avatar av-tenant">วช</div>
+        <div class="bubble tenant">"คอนโดนี้สวยนะครับ แต่ค่าเช่า 22,000 แพงเกินไปหน่อย ขอ 18,000 ได้ไหมครับ?"</div>
+      </div>
+    </div>
+
+    <div class="bubble-wrap right">
+      <div class="bubble-label right">นายหน้า — คุณส้ม (Best Practice)</div>
+      <div class="row-bubble right">
+        <div class="avatar av-agent">ส้ม</div>
+        <div class="bubble agent">"ขอบคุณที่สนใจนะคะคุณวิชัย ห้องนี้ราคา 22,000 อิงจากราคาตลาดห้องชั้น 18 วิวแม่น้ำค่ะ ห้องชั้นล่างที่ไม่มีวิวอยู่ที่ 19,500 ถ้าอยากประหยัดงบ หนูพาไปดูได้เลยค่ะ แต่ถ้าชอบห้องนี้จริงๆ เจ้าของอาจยืดหยุ่นเรื่องค่าประกันได้ค่ะ"</div>
+      </div>
+    </div>
+
+    <div class="bubble-wrap">
+      <div class="bubble-label">ผู้เช่า — คุณวิชัย</div>
+      <div class="row-bubble">
+        <div class="avatar av-tenant">วช</div>
+        <div class="bubble tenant">"งั้น 20,000 ได้ไหมครับ ผมพร้อมเซ็นสัญญา 1 ปีเลย"</div>
+      </div>
+    </div>
+
+    <div class="bubble-wrap right">
+      <div class="bubble-label right">นายหน้า — คุณส้ม (Best Practice)</div>
+      <div class="row-bubble right">
+        <div class="avatar av-agent">ส้ม</div>
+        <div class="bubble agent">"โอเคค่ะ สัญญา 1 ปีช่วยได้เยอะเลย หนูจะไปคุยกับเจ้าของให้นะคะ ขอเวลาแป๊บนึง ถ้าเจ้าของโอเคกับ 20,500 คุณวิชัยพอรับได้ไหมคะ? หนูจะพยายามให้ได้ราคาดีที่สุดให้ค่ะ"</div>
+      </div>
+    </div>
+
+  </div>
+  <div class="tip-box">
+    <strong>เทคนิคที่ใช้ในบทนี้:</strong> นายหน้าไม่ลดราคาตามทันที — แต่เสนอทางเลือก รักษาความน่าเชื่อถือ และใช้เงื่อนไขสัญญา (ระยะเวลา) เป็นเครื่องมือต่อรองแทน
+  </div>
+</div>
+
+<p class="section-label" style="margin-top:1.5rem">แบบทดสอบ</p>
+
+<div id="quiz-wrap"></div>
+<div id="score-wrap" style="display:none"></div>
+
+</div>
+
+<script>
+const qs = [
+  {
+    q: "ผู้เช่าขอลดจาก 22,000 เป็น 18,000 บาท นายหน้าควรตอบสนองอย่างไรก่อน?",
+    opts: [
+      "บอกว่าลดไม่ได้เด็ดขาด แล้วอธิบายว่าราคานี้ถูกแล้ว",
+      "รับปากจะไปคุยกับเจ้าของทันที",
+      "อธิบายเหตุผลของราคา แล้วเสนอทางเลือกอื่นที่ตรงงบกว่า",
+      "ถามว่าทำไมถึงคิดว่าแพงเกินไป"
+    ],
+    ans: 2,
+    fb: "ถูกต้องค่ะ การอธิบายเหตุผลของราคา (วิว ชั้น ตลาด) ก่อน แล้วเสนอทางเลือก ช่วยรักษาความน่าเชื่อถือและไม่ทำให้เจ้าของเสียเปรียบ",
+    fb_wrong: "ยังไม่ใช่ค่ะ การปฏิเสธตรงๆ หรือรีบไปคุยเจ้าของโดยไม่มีข้อมูลเพิ่ม อาจทำให้เสียโอกาสหรือเจ้าของไม่ไว้ใจ"
+  },
+  {
+    q: "ผู้เช่าต่อรองลงมาเหลือ 20,000 บาท และยืนยันว่าจะเซ็นสัญญา 1 ปี นายหน้าควรทำอะไร?",
+    opts: [
+      "บอกว่าได้เลย แล้วนัดเซ็นสัญญาทันที",
+      "ใช้ระยะสัญญา 1 ปีเป็นจุดต่อรองกับเจ้าของ และเสนอกลางที่ 20,500",
+      "บอกผู้เช่าว่าลดไม่ได้แล้ว 22,000 คือสุดท้าย",
+      "บอกให้ผู้เช่าคุยกับเจ้าของเอง"
+    ],
+    ans: 1,
+    fb: "ถูกต้องค่ะ สัญญา 1 ปีมีมูลค่าสำหรับเจ้าของ (ไม่ต้องหาผู้เช่าใหม่เร็วๆ) นายหน้าที่ดีใช้เงื่อนไขนี้ต่อรองได้อย่างมีเหตุผล",
+    fb_wrong: "ยังไม่ใช่ค่ะ การตัดสินใจแทนเจ้าของหรือปล่อยให้ผู้เช่าคุยเองทำให้นายหน้าไม่มีคุณค่าในดีลนี้"
+  },
+  {
+    q: "ขณะต่อรอง สิ่งที่นายหน้าไม่ควรทำเด็ดขาดคือข้อใด?",
+    opts: [
+      "เสนอทางเลือกห้องอื่นที่ราคาถูกกว่า",
+      "บอกราคาต่ำสุดที่เจ้าของยอมรับได้ให้ผู้เช่าทราบตั้งแต่ต้น",
+      "อธิบายข้อดีของห้องเพื่อสนับสนุนราคา",
+      "ขอเวลาไปสอบถามเจ้าของก่อนตอบ"
+    ],
+    ans: 1,
+    fb: "ถูกต้องค่ะ การเปิดเผย 'ราคาต่ำสุด' ของเจ้าของตั้งแต่ต้น เป็นการทรยศความไว้วางใจของเจ้าของ และทำลายอำนาจต่อรองในดีล",
+    fb_wrong: "ยังไม่ใช่ค่ะ สิ่งที่ไม่ควรทำคือการบอกราคาต่ำสุดของเจ้าของ ซึ่งถือว่าผิดจรรยาบรรณนายหน้า"
+  },
+  {
+    q: "ถ้าเจ้าของไม่ยอมลดราคาเลย นายหน้าควรกลับไปบอกผู้เช่าว่าอย่างไร?",
+    opts: [
+      "'เจ้าของเขาใจแข็งมาก ไม่ยอมลดเลย'",
+      "'ขอโทษครับ/ค่ะ ทำไม่ได้จริงๆ'",
+      "'เจ้าของยืนยันราคา 22,000 ค่ะ แต่ยินดีให้ฟรีค่าส่วนกลาง 2 เดือนแรกแทนค่ะ'",
+      "'งั้นไม่ต้องเช่าก็ได้ค่ะ มีคนอื่นสนใจอยู่'"
+    ],
+    ans: 2,
+    fb: "ถูกต้องค่ะ เมื่อลดราคาตรงๆ ไม่ได้ นายหน้ามืออาชีพหาสิ่งที่เทียบเท่า เช่น ฟรีค่าส่วนกลาง ฟรีค่าเช่าเดือนแรก หรือเงื่อนไขอื่นๆ เพื่อรักษาดีลไว้",
+    fb_wrong: "ยังไม่ใช่ค่ะ การพูดในเชิงลบหรือกดดันผู้เช่าทำให้ความสัมพันธ์เสียหายและอาจเสียดีลได้"
+  },
+  {
+    q: "ข้อใดคือเหตุผลที่นายหน้าต้องเข้าใจราคาตลาดของห้องใกล้เคียงก่อนรับงาน?",
+    opts: [
+      "เพื่อตั้งราคาให้ถูกกว่าคู่แข่งเสมอ",
+      "เพื่อมีข้อมูลสนับสนุนราคาและรับมือการต่อรองได้อย่างมั่นใจ",
+      "เพื่อให้เจ้าของลดราคาก่อนประกาศ",
+      "เพราะกฎหมายบังคับให้ทำ"
+    ],
+    ans: 1,
+    fb: "ถูกต้องค่ะ ข้อมูลตลาดคืออาวุธของนายหน้า — ช่วยอธิบายราคาได้อย่างมีน้ำหนัก ไม่ใช่แค่บอกว่า 'เจ้าของตั้งมาแบบนี้'",
+    fb_wrong: "ยังไม่ใช่ค่ะ การรู้ราคาตลาดไม่ใช่เพื่อลดราคาหรือตามกฎหมาย แต่เพื่อให้นายหน้ามีความน่าเชื่อถือในการต่อรอง"
+  }
+];
+
+let current = 0;
+let score = 0;
+let answered = [];
+
+function render() {
+  const wrap = document.getElementById('quiz-wrap');
+  const prog = document.getElementById('prog');
+  prog.style.width = (current / qs.length * 100) + '%';
+
+  if (current >= qs.length) {
+    wrap.innerHTML = '';
+    showScore();
+    return;
+  }
+
+  const q = qs[current];
+  const isAnswered = answered[current] !== undefined;
+
+  let optsHtml = q.opts.map((o, i) => {
+    let cls = 'opt-btn';
+    if (isAnswered) {
+      if (i === q.ans) cls += ' correct';
+      else if (i === answered[current] && i !== q.ans) cls += ' wrong';
+      else cls += '';
+    }
+    return `<button class="${cls}" onclick="answer(${i})" ${isAnswered ? 'disabled' : ''}>${String.fromCharCode(65+i)}. ${o}</button>`;
+  }).join('');
+
+  let fbHtml = '';
+  if (isAnswered) {
+    const correct = answered[current] === q.ans;
+    fbHtml = `<div class="feedback ${correct ? 'fb-correct' : 'fb-wrong'}">${correct ? q.fb : q.fb_wrong}</div>`;
+  }
+
+  let nextHtml = '';
+  if (isAnswered) {
+    const label = current < qs.length - 1 ? 'ข้อถัดไป →' : 'ดูผลคะแนน →';
+    nextHtml = `<button class="next-btn" onclick="next()">${label}</button>`;
+  }
+
+  wrap.innerHTML = `
+    <div class="q-card">
+      <div class="q-num">ข้อ ${current + 1} จาก ${qs.length}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="options">${optsHtml}</div>
+      ${fbHtml}
+    </div>
+    ${nextHtml}
+  `;
+}
+
+function answer(i) {
+  if (answered[current] !== undefined) return;
+  answered[current] = i;
+  if (i === qs[current].ans) score++;
+  render();
+}
+
+function next() {
+  current++;
+  render();
+}
+
+function showScore() {
+  document.getElementById('prog').style.width = '100%';
+  const pct = Math.round(score / qs.length * 100);
+  let msg = '';
+  if (pct === 100) msg = 'ยอดเยี่ยมมากค่ะ! พร้อมออกสนามจริงได้เลย';
+  else if (pct >= 80) msg = 'เก่งมากค่ะ เข้าใจหลักการต่อรองดีแล้ว ทบทวนข้อที่พลาดอีกครั้งนะคะ';
+  else if (pct >= 60) msg = 'ดีค่ะ แต่ยังมีจุดที่ต้องฝึกเพิ่ม โดยเฉพาะเรื่องจรรยาบรรณนายหน้า';
+  else msg = 'ลองอ่านสถานการณ์จำลองอีกครั้งแล้วทำใหม่นะคะ';
+
+  document.getElementById('score-wrap').style.display = 'block';
+  document.getElementById('score-wrap').innerHTML = `
+    <div class="score-card">
+      <div class="score-label">คะแนนของคุณ</div>
+      <div class="score-num">${score} / ${qs.length}</div>
+      <div class="score-label">${pct}%</div>
+      <div class="score-msg">${msg}</div>
+      <button class="retry-btn" onclick="retry()">ทำใหม่อีกครั้ง</button>
+      <button class="retry-btn" style="margin-left:8px" onclick="sendPrompt('อธิบายเทคนิคการต่อรองค่าเช่าเพิ่มเติมสำหรับนายหน้าอสังหาฯ ไทย ↗')">เรียนเพิ่มเติม ↗</button>
+    </div>
+  `;
+}
+
+function retry() {
+  current = 0; score = 0; answered = [];
+  document.getElementById('score-wrap').style.display = 'none';
+  render();
+}
+
+render();
+</script>

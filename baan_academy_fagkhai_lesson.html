@@ -1,0 +1,314 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.app{font-family:var(--font-sans);color:var(--color-text-primary);padding:1rem 0}
+.lh{background:#534AB7;border-radius:var(--border-radius-lg);padding:16px 20px;margin-bottom:1rem;display:flex;align-items:center;justify-content:space-between}
+.lh-mod{font-size:11px;color:#AFA9EC;margin-bottom:4px}
+.lh-title{font-size:17px;font-weight:500;color:#fff}
+.lh-sub{font-size:12px;color:#CECBF6;margin-top:3px}
+.lh-badge{background:#EEEDFE;color:#3C3489;font-size:11px;padding:3px 10px;border-radius:var(--border-radius-md);font-weight:500}
+.tabs{display:flex;gap:6px;margin-bottom:1rem;flex-wrap:wrap}
+.tab{padding:7px 14px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);font-size:13px;cursor:pointer;background:var(--color-background-primary);color:var(--color-text-secondary)}
+.tab.on{background:#534AB7;color:#fff;border-color:#534AB7}
+.tab:hover:not(.on){background:var(--color-background-secondary)}
+.sec{display:none}.sec.show{display:block}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:16px;margin-bottom:10px}
+.ct{font-size:14px;font-weight:500;margin-bottom:12px}
+.dr{display:flex;gap:12px;margin-bottom:10px;align-items:flex-start}
+.di{width:36px;height:36px;border-radius:var(--border-radius-md);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.di.p{background:#EEEDFE}.di.a{background:#FAEEDA}.di.t{background:#E1F5EE}.di.r{background:#FCEBEB}
+.dt{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.dd{font-size:12.5px;color:var(--color-text-secondary);line-height:1.6;margin-top:2px}
+.warn{background:#FAEEDA;border:0.5px solid #EF9F27;border-radius:var(--border-radius-md);padding:10px 14px;font-size:12.5px;color:#412402;margin-bottom:10px;line-height:1.6}
+.warn strong{font-weight:500}
+.info{background:#EEEDFE;border:0.5px solid #AFA9EC;border-radius:var(--border-radius-md);padding:10px 14px;font-size:12.5px;color:#26215C;margin-bottom:10px;line-height:1.6}
+.info strong{font-weight:500}
+.good{background:#E1F5EE;border:0.5px solid #5DCAA5;border-radius:var(--border-radius-md);padding:10px 14px;font-size:12.5px;color:#04342C;margin-bottom:10px;line-height:1.6}
+.good strong{font-weight:500}
+.flow{display:flex;align-items:center;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.fb{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:8px 10px;font-size:12px;text-align:center;flex:1;min-width:80px}
+.fb .fn{font-size:11px;color:var(--color-text-secondary);margin-bottom:3px}
+.fb .fl{font-size:12.5px;font-weight:500;color:var(--color-text-primary);line-height:1.4}
+.fa{color:var(--color-text-secondary);font-size:16px;flex-shrink:0}
+.com-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.com-card{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:12px}
+.com-head{font-size:13px;font-weight:500;margin-bottom:8px;padding-bottom:6px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.com-row{display:flex;justify-content:space-between;gap:8px;margin-bottom:5px;font-size:12px}
+.com-lbl{color:var(--color-text-secondary)}
+.com-val{color:var(--color-text-primary);font-weight:500;text-align:right}
+.sbg{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);overflow:hidden;border:0.5px solid var(--color-border-tertiary);margin-bottom:10px}
+.stop{background:#534AB7;padding:9px 14px;display:flex;justify-content:space-between;align-items:center}
+.stop span{color:#CECBF6;font-size:12px;font-weight:500}
+.sep{background:#3C3489;color:#AFA9EC;font-size:11px;padding:2px 8px;border-radius:var(--border-radius-md)}
+.stage{height:158px;position:relative;background:#f4f2fb;overflow:hidden;border-bottom:0.5px solid var(--color-border-tertiary)}
+.sfloor{position:absolute;bottom:0;left:0;right:0;height:34px;background:#d4c9a8;border-top:2px solid #b8a87a}
+.sdesk{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);width:110px;height:16px;background:#b8a87a;border-radius:3px}
+.ch{position:absolute;bottom:50px;display:flex;flex-direction:column;align-items:center}
+.chl{left:55px}.chr{right:55px}
+.chh{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;margin-bottom:2px}
+.chb{width:30px;height:40px;border-radius:14px 14px 6px 6px}
+.chn{font-size:10px;color:var(--color-text-secondary);margin-top:3px}
+.bub{position:absolute;background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:8px;padding:7px 10px;font-size:11.5px;max-width:148px;line-height:1.5;color:var(--color-text-primary);opacity:0;transition:opacity 0.3s;pointer-events:none}
+.bubl{bottom:105px;left:86px}
+.bubr{bottom:105px;right:86px;text-align:right}
+.bub.show{opacity:1}
+.bubl::after,.bubr::after{content:'';position:absolute;bottom:-6px;width:8px;height:8px;background:var(--color-background-primary);border-right:0.5px solid var(--color-border-secondary);border-bottom:0.5px solid var(--color-border-secondary);transform:rotate(45deg)}
+.bubl::after{left:12px}.bubr::after{right:12px}
+.subbar{background:#111;color:#fff;padding:8px 14px;font-size:12.5px;min-height:38px;text-align:center;line-height:1.5}
+.spk{font-weight:500;margin-right:4px}
+.spk.o{color:#FAC775}.spk.a{color:#AFA9EC}
+.sctrl{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--color-background-primary);border-top:0.5px solid var(--color-border-tertiary)}
+.splay{width:32px;height:32px;border-radius:50%;border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;flex-shrink:0}
+.splay:hover{background:var(--color-background-secondary)}
+.sprog{flex:1;height:4px;background:var(--color-background-secondary);border-radius:2px}
+.sfill{height:4px;background:#534AB7;border-radius:2px;width:0%;transition:width 0.2s}
+.stime{font-size:11px;color:var(--color-text-secondary);min-width:32px;text-align:right}
+.tip{padding:10px 14px;border-top:0.5px solid var(--color-border-tertiary);background:var(--color-background-primary)}
+.tiplbl{font-size:11px;color:#534AB7;font-weight:500;margin-bottom:3px}
+.tiptxt{font-size:12px;color:var(--color-text-secondary);line-height:1.6}
+.qcard{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px;margin-bottom:10px}
+.qnum{font-size:11px;color:var(--color-text-secondary);margin-bottom:5px}
+.qtxt{font-size:13.5px;font-weight:500;margin-bottom:10px;line-height:1.5}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{text-align:left;padding:9px 12px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);font-size:12.5px;color:var(--color-text-primary);cursor:pointer;line-height:1.5}
+.opt:hover:not(:disabled){background:var(--color-background-secondary)}
+.opt.ok{background:#E1F5EE;border-color:#1D9E75;color:#04342C}
+.opt.no{background:#FCEBEB;border-color:#E24B4A;color:#501313}
+.fb2{margin-top:8px;padding:8px 10px;border-radius:var(--border-radius-md);font-size:12px;line-height:1.5}
+.fb2.ok{background:#E1F5EE;color:#04342C}
+.fb2.no{background:#FCEBEB;color:#501313}
+.nxt{display:block;width:100%;padding:9px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);font-size:13px;font-weight:500;color:var(--color-text-primary);cursor:pointer;margin-top:8px;text-align:center}
+.nxt:hover{background:var(--color-background-secondary)}
+.scwrap{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:20px;text-align:center;margin-top:1rem}
+.scbig{font-size:40px;font-weight:500;color:var(--color-text-primary);margin:8px 0}
+.scmsg{font-size:13px;color:var(--color-text-secondary);margin-top:8px}
+.rtry{display:inline-block;padding:9px 20px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);font-size:13px;font-weight:500;color:var(--color-text-primary);cursor:pointer;margin-top:12px}
+.ch.talk{animation:bob 0.5s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+</style>
+
+<h2 class="sr-only">บทเรียน Baan Academy: ฝากขาย คืออะไร พร้อม scenario และแบบทดสอบ</h2>
+
+<div class="app">
+
+<div class="lh">
+  <div>
+    <div class="lh-mod">Baan Academy · หมวดการขาย</div>
+    <div class="lh-title">ฝากขาย (Listing Agreement)</div>
+    <div class="lh-sub">นายหน้ารับฝากขาย — สิทธิ์ หน้าที่ และค่าคอมมิชชั่น</div>
+  </div>
+  <span class="lh-badge">Sale Module</span>
+</div>
+
+<div class="tabs">
+  <button class="tab on" onclick="sw('theory',this)"><i class="ti ti-book" aria-hidden="true"></i> ทฤษฎี</button>
+  <button class="tab" onclick="sw('types',this)"><i class="ti ti-list" aria-hidden="true"></i> ประเภทสัญญา</button>
+  <button class="tab" onclick="sw('flow',this)"><i class="ti ti-route" aria-hidden="true"></i> ขั้นตอน</button>
+  <button class="tab" onclick="sw('scene',this)"><i class="ti ti-player-play" aria-hidden="true"></i> Scenario</button>
+  <button class="tab" onclick="sw('quiz',this)"><i class="ti ti-pencil" aria-hidden="true"></i> Quiz</button>
+</div>
+
+<div id="s-theory" class="sec show">
+  <div class="card">
+    <div class="ct">ฝากขายคืออะไร?</div>
+    <div class="dr">
+      <div class="di p"><i class="ti ti-home" style="color:#3C3489;font-size:18px" aria-hidden="true"></i></div>
+      <div><div class="dt">ฝากขาย (Property Listing)</div><div class="dd">เจ้าของทรัพย์มอบหมายให้นายหน้าช่วยหาผู้ซื้อ โดยเจ้าของยังถือกรรมสิทธิ์อยู่ตลอดเวลา นายหน้าได้รับค่าตอบแทนเมื่อขายสำเร็จเท่านั้น</div></div>
+    </div>
+    <div class="dr">
+      <div class="di a"><i class="ti ti-coin" style="color:#633806;font-size:18px" aria-hidden="true"></i></div>
+      <div><div class="dt">ค่าคอมมิชชั่น (Commission)</div><div class="dd">ในไทยนิยม 3% ของราคาขายจริง แต่ต่อรองได้ บางดีลอาจสูงถึง 5% หากทรัพย์ขายยาก โดยปกติผู้ขายเป็นผู้จ่าย</div></div>
+    </div>
+    <div class="dr">
+      <div class="di t"><i class="ti ti-file-text" style="color:#085041;font-size:18px" aria-hidden="true"></i></div>
+      <div><div class="dt">สัญญาฝากขาย</div><div class="dd">ต้องระบุ ราคาฝากขาย / ระยะเวลาฝาก / อัตราค่านายหน้า / เงื่อนไขพิเศษ และ Exclusive หรือไม่ ควรทำเป็นลายลักษณ์อักษรเสมอ</div></div>
+    </div>
+    <div class="dr">
+      <div class="di r"><i class="ti ti-alert-triangle" style="color:#791F1F;font-size:18px" aria-hidden="true"></i></div>
+      <div><div class="dt">ความเสี่ยงที่นายหน้าต้องรู้</div><div class="dd">เจ้าของอาจขายเองแบบตัดนายหน้า (bypass) หากไม่มีสัญญา Exclusive การมีสัญญาที่ชัดเจนคือเกราะป้องกันที่ดีที่สุด</div></div>
+    </div>
+  </div>
+  <div class="warn"><strong>อย่าสับสน!</strong> ฝากขาย ≠ ขายฝาก — ฝากขายคือนายหน้าช่วยหาผู้ซื้อ ส่วนขายฝากคือสัญญาทางการเงินที่โอนกรรมสิทธิ์ให้ผู้รับซื้อฝากชั่วคราว ต่างกันสิ้นเชิง</div>
+  <div class="good"><strong>Best practice:</strong> รับฝากขายทุกรายต้องตรวจโฉนด ยืนยันตัวตนเจ้าของ และเซ็นสัญญาฝากขายก่อนลงประกาศ อย่าลงประกาศโดยไม่มีสัญญา</div>
+</div>
+
+<div id="s-types" class="sec">
+  <div class="card">
+    <div class="ct">ประเภทสัญญาฝากขาย</div>
+    <div class="com-grid">
+      <div class="com-card" style="border-color:#7F77DD">
+        <div class="com-head" style="color:#3C3489"><i class="ti ti-lock" style="font-size:14px;margin-right:5px" aria-hidden="true"></i>Exclusive Listing</div>
+        <div class="com-row"><span class="com-lbl">สิทธิ์</span><span class="com-val">นายหน้าคนเดียว</span></div>
+        <div class="com-row"><span class="com-lbl">ระยะเวลา</span><span class="com-val">มักกำหนด 3–6 เดือน</span></div>
+        <div class="com-row"><span class="com-lbl">ค่าคอม</span><span class="com-val">ได้แน่นอนถ้าขายได้</span></div>
+        <div class="com-row"><span class="com-lbl">เจ้าของขายเอง</span><span class="com-val">ยังต้องจ่ายค่าคอม</span></div>
+        <div class="com-row"><span class="com-lbl">เหมาะกับ</span><span class="com-val">ทรัพย์พรีเมียม ราคาสูง</span></div>
+      </div>
+      <div class="com-card">
+        <div class="com-head" style="color:var(--color-text-secondary)"><i class="ti ti-users" style="font-size:14px;margin-right:5px" aria-hidden="true"></i>Open Listing</div>
+        <div class="com-row"><span class="com-lbl">สิทธิ์</span><span class="com-val">นายหน้าหลายราย</span></div>
+        <div class="com-row"><span class="com-lbl">ระยะเวลา</span><span class="com-val">ไม่กำหนดชัดเจน</span></div>
+        <div class="com-row"><span class="com-lbl">ค่าคอม</span><span class="com-val">ใครขายได้รับไป</span></div>
+        <div class="com-row"><span class="com-lbl">เจ้าของขายเอง</span><span class="com-val">ไม่ต้องจ่ายค่าคอม</span></div>
+        <div class="com-row"><span class="com-lbl">เหมาะกับ</span><span class="com-val">ทรัพย์ทั่วไป ราคาปานกลาง</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ct">สิ่งที่ต้องระบุในสัญญาฝากขายทุกฉบับ</div>
+    <div class="dr">
+      <div class="di p"><i class="ti ti-map-pin" style="color:#3C3489;font-size:18px" aria-hidden="true"></i></div>
+      <div><div class="dt">รายละเอียดทรัพย์</div><div class="dd">ที่อยู่ เลขโฉนด ขนาด และรายการสิ่งที่รวมอยู่ในการขาย (เฟอร์นิเจอร์ เครื่องใช้ไฟฟ้า)</div></div>
+    </div>
+    <div class="dr">
+      <div class="di a"><i class="ti ti-calendar" style="color:#633806;font-size:18px" aria-hidden="true"></i></div>
+      <div><div class="dt">ราคาและระยะเวลา</div><div class="dd">ราคาฝากขาย วันเริ่ม–วันสิ้นสุดสัญญา และเงื่อนไขต่ออายุ</div></div>
+    </div>
+    <div class="dr">
+      <div class="di t"><i class="ti ti-percentage" style="color:#085041;font-size:18px" aria-hidden="true"></i></div>
+      <div><div class="dt">ค่านายหน้าและเงื่อนไขจ่าย</div><div class="dd">อัตรา % หรือจำนวนเงินคงที่ และกำหนดว่าจ่ายเมื่อใด (วันโอน / วันเซ็นสัญญาจะซื้อจะขาย)</div></div>
+    </div>
+  </div>
+  <div class="info"><strong>เคล็ดลับ:</strong> ในตลาดไทยส่วนใหญ่ยังเป็น Open Listing แต่นายหน้ามืออาชีพควรพยายามขอ Exclusive เพราะมีแรงจูงใจในการทำการตลาดอย่างเต็มที่มากกว่า</div>
+</div>
+
+<div id="s-flow" class="sec">
+  <div class="card">
+    <div class="ct">ขั้นตอนรับฝากขายอย่างมืออาชีพ</div>
+    <div class="flow">
+      <div class="fb"><div class="fn">1</div><div class="fl">นัดพบเจ้าของ</div></div>
+      <div class="fa">›</div>
+      <div class="fb"><div class="fn">2</div><div class="fl">ตรวจโฉนด</div></div>
+      <div class="fa">›</div>
+      <div class="fb"><div class="fn">3</div><div class="fl">ประเมินราคา</div></div>
+      <div class="fa">›</div>
+      <div class="fb"><div class="fn">4</div><div class="fl">เซ็นสัญญาฝาก</div></div>
+    </div>
+    <div class="flow">
+      <div class="fb"><div class="fn">5</div><div class="fl">ถ่ายรูป/วิดีโอ</div></div>
+      <div class="fa">›</div>
+      <div class="fb"><div class="fn">6</div><div class="fl">ลงประกาศ</div></div>
+      <div class="fa">›</div>
+      <div class="fb"><div class="fn">7</div><div class="fl">นำผู้สนใจดู</div></div>
+      <div class="fa">›</div>
+      <div class="fb"><div class="fn">8</div><div class="fl">ต่อรอง/ปิดดีล</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ct">สิ่งที่นายหน้าต้องตรวจก่อนรับฝาก</div>
+    <div class="dr">
+      <div class="di p"><i class="ti ti-id" style="color:#3C3489;font-size:18px" aria-hidden="true"></i></div>
+      <div><div class="dt">ยืนยันตัวตนเจ้าของ</div><div class="dd">บัตรประชาชนตรงกับชื่อในโฉนดหรือไม่ ถ้าไม่ตรงต้องสอบถามเหตุผล อาจมีการโอนที่ยังไม่อัปเดต</div></div>
+    </div>
+    <div class="dr">
+      <div class="di a"><i class="ti ti-file-certificate" style="color:#633806;font-size:18px" aria-hidden="true"></i></div>
+      <div><div class="dt">ตรวจภาระผูกพันโฉนด</div><div class="dd">ติดจำนองไหม? มีภาระจำยอมหรือไม่? ถ้าติดจำนองต้องระบุในสัญญาฝากว่าใครรับผิดชอบค่าปลดจำนอง</div></div>
+    </div>
+    <div class="dr">
+      <div class="di t"><i class="ti ti-home-check" style="color:#085041;font-size:18px" aria-hidden="true"></i></div>
+      <div><div class="dt">ตรวจสภาพจริง</div><div class="dd">ดูสภาพบ้าน/คอนโดจริง ถ่ายรูปครบทุกมุม บันทึกรายการเฟอร์นิเจอร์และอุปกรณ์ที่รวมในราคา</div></div>
+    </div>
+  </div>
+  <div class="good"><strong>Pro tip:</strong> อัปเดตเจ้าของทุก 2 สัปดาห์ว่ามีผู้สนใจเท่าไหร่ ดูกี่ครั้ง feedback เป็นยังไง สร้างความไว้ใจและโอกาสขอต่ออายุสัญญาได้ง่ายขึ้น</div>
+</div>
+
+<div id="s-scene" class="sec">
+  <div class="sbg">
+    <div class="stop"><span class="sep">SCENARIO</span><span>เจ้าของโทรมาถามว่าทำไมยังขายไม่ได้</span></div>
+    <div class="stage">
+      <div class="sfloor"></div>
+      <div class="sdesk"></div>
+      <div class="ch chl" id="ch-o">
+        <div class="chh" style="background:#FAC775;color:#412402">จน.</div>
+        <div class="chb" style="background:#BA7517"></div>
+        <div class="chn">จินดา (เจ้าของ)</div>
+      </div>
+      <div class="ch chr" id="ch-a">
+        <div class="chh" style="background:#CECBF6;color:#26215C">ส้ม</div>
+        <div class="chb" style="background:#534AB7"></div>
+        <div class="chn">ส้ม (นายหน้า)</div>
+      </div>
+      <div class="bub bubl" id="bub-o"></div>
+      <div class="bub bubr" id="bub-a"></div>
+    </div>
+    <div class="subbar" id="sc-sub"><span style="color:#AFA9EC;font-size:12px">กด ▶ เพื่อดู scenario</span></div>
+    <div class="sctrl">
+      <button class="splay" id="sc-btn" onclick="scTog()" aria-label="เล่น/หยุด">▶</button>
+      <div class="sprog"><div class="sfill" id="sc-prog"></div></div>
+      <span class="stime" id="sc-time">0:00</span>
+    </div>
+    <div class="tip">
+      <div class="tiplbl" id="tip-lbl">เทคนิค</div>
+      <div class="tiptxt" id="tip-txt">กดเล่นเพื่อดูเทคนิคนายหน้า</div>
+    </div>
+  </div>
+</div>
+
+<div id="s-quiz" class="sec">
+  <div id="qwrap"></div>
+  <div id="qscore" style="display:none"></div>
+</div>
+
+</div>
+
+<script>
+function sw(id,el){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('show'));
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));
+  document.getElementById('s-'+id).classList.add('show');
+  el.classList.add('on');
+  if(id==='quiz'&&!qi){initQ();}
+}
+
+const lines=[
+  {w:'o',b:'หนูค่ะ บ้านฝากขาย\n3 เดือนแล้วยังไม่มีคนซื้อ',sub:'จินดา: บ้านฝากขาย 3 เดือนแล้วยังไม่มีคนซื้อเลย',tip:'เจ้าของมีสิทธิ์ถามความคืบหน้า — นายหน้าต้องมีข้อมูลพร้อมตอบเสมอ',dur:3400},
+  {w:'a',b:'มีผู้สนใจดูแล้ว 8 ราย\nค่ะ feedback ติดเรื่องราคา',sub:'ส้ม: มีผู้สนใจดูแล้ว 8 ราย feedback ส่วนใหญ่ติดเรื่องราคาค่ะ',tip:'รายงานตัวเลขและ feedback จริง — ไม่พูดลอยๆ แสดงถึงความเป็นมืออาชีพ',dur:3500},
+  {w:'o',b:'แล้วทำไมไม่บอก?\nหนูอยากรู้ตลอดนะ',sub:'จินดา: ทำไมไม่บอกเลยล่ะคะ หนูอยากรู้ความคืบหน้าตลอด',tip:'ความผิดพลาด: ไม่อัปเดตเจ้าของสม่ำเสมอ — ควรรายงานทุก 2 สัปดาห์',dur:3200},
+  {w:'a',b:'ขอโทษด้วยนะคะ\nจะโทรอัปเดตทุก 2 สัปดาห์',sub:'ส้ม: ขอโทษด้วยนะคะ จะโทรรายงานทุก 2 สัปดาห์ค่ะ',tip:'รับผิดชอบและให้คำมั่น — สร้างความไว้ใจได้กลับคืน',dur:3200},
+  {w:'a',b:'และแนะนำลดราคา 5%\nน่าจะปิดดีลได้เร็วขึ้นค่ะ',sub:'ส้ม: และแนะนำให้ปรับราคาลง 5% น่าจะปิดดีลได้เร็วขึ้นค่ะ',tip:'เสนอแนะด้วยข้อมูล ไม่ใช่ความรู้สึก — ใช้ feedback ตลาดเป็นเหตุผล',dur:3400},
+  {w:'o',b:'โอเคค่ะ ลองดู\nขอบคุณที่แจ้งนะ',sub:'จินดา: โอเคค่ะ ลองปรับดู ขอบคุณที่แจ้งให้ทราบนะคะ',tip:'การสื่อสารที่ดีรักษาความสัมพันธ์ได้ แม้ดีลยังไม่ปิด',dur:3000},
+];
+let sp=false,sel=0,stmr=null,scur=-1,sdur=lines.reduce((a,l)=>a+l.dur,0);
+function scTog(){
+  if(sp){clearInterval(stmr);sp=false;document.getElementById('sc-btn').textContent='▶';document.getElementById('ch-o').classList.remove('talk');document.getElementById('ch-a').classList.remove('talk');}
+  else{if(sel>=sdur)sel=0;sp=true;document.getElementById('sc-btn').textContent='⏸';stmr=setInterval(scTick,100);scShow();}
+}
+function scShow(){
+  let acc=0;
+  for(let i=0;i<lines.length;i++){acc+=lines[i].dur;if(sel<acc){if(i!==scur){scur=i;const l=lines[i];const bo=document.getElementById('bub-o');const ba=document.getElementById('bub-a');const co=document.getElementById('ch-o');const ca=document.getElementById('ch-a');bo.classList.remove('show');ba.classList.remove('show');co.classList.remove('talk');ca.classList.remove('talk');if(l.w==='o'){bo.innerHTML=l.b.replace('\n','<br>');bo.classList.add('show');co.classList.add('talk');document.getElementById('sc-sub').innerHTML=`<span class="spk o">จินดา</span>${l.sub.replace('จินดา: ','')}`;} else{ba.innerHTML=l.b.replace('\n','<br>');ba.classList.add('show');ca.classList.add('talk');document.getElementById('sc-sub').innerHTML=`<span class="spk a">ส้ม</span>${l.sub.replace('ส้ม: ','')}`;} document.getElementById('tip-txt').textContent=l.tip;}break;}}
+}
+function scTick(){
+  sel+=100;
+  document.getElementById('sc-prog').style.width=Math.min(sel/sdur*100,100)+'%';
+  const s=Math.floor(sel/1000);
+  document.getElementById('sc-time').textContent=Math.floor(s/60)+':'+(s%60<10?'0':'')+s%60;
+  scShow();
+  if(sel>=sdur){clearInterval(stmr);sp=false;document.getElementById('sc-btn').textContent='▶';document.getElementById('ch-o').classList.remove('talk');document.getElementById('ch-a').classList.remove('talk');}
+}
+
+const qs=[
+  {q:'ฝากขายคืออะไร?',opts:['โอนกรรมสิทธิ์ให้นายหน้าชั่วคราวเพื่อขาย','เจ้าของมอบหมายนายหน้าหาผู้ซื้อ กรรมสิทธิ์ยังเป็นของเจ้าของ','นายหน้าซื้อทรัพย์มาแล้วขายต่อ','สัญญากู้ยืมโดยใช้บ้านเป็นหลักประกัน'],ans:1,ok:'ถูกต้องค่ะ! ฝากขาย = เจ้าของยังถือกรรมสิทธิ์ นายหน้าแค่ช่วยหาผู้ซื้อ',no:'ยังไม่ใช่ค่ะ ฝากขายไม่มีการโอนกรรมสิทธิ์ใดๆ เจ้าของยังเป็นเจ้าของอยู่ตลอด'},
+  {q:'ข้อแตกต่างหลักระหว่าง Exclusive และ Open Listing คือ?',opts:['ราคาฝากขายต่างกัน','Exclusive ให้นายหน้าคนเดียว Open ให้หลายราย','Exclusive ไม่มีค่าคอม Open มีค่าคอม','ไม่มีความแตกต่าง'],ans:1,ok:'ถูกต้องค่ะ! Exclusive = สิทธิ์เด็ดขาดนายหน้าคนเดียว, Open = หลายรายแข่งกัน',no:'ยังไม่ใช่ค่ะ ความแตกต่างหลักคือเรื่องสิทธิ์ในการขาย ไม่ใช่ราคาหรือค่าคอม'},
+  {q:'ก่อนรับฝากขาย สิ่งแรกที่นายหน้าต้องทำคืออะไร?',opts:['ลงประกาศในพอร์ทัลทันที','ถ่ายรูปทรัพย์ให้สวย','ตรวจโฉนดและยืนยันตัวตนเจ้าของ','กำหนดราคาขายให้เจ้าของ'],ans:2,ok:'ถูกต้องค่ะ! ตรวจโฉนดและยืนยันตัวตนก่อนเสมอ ป้องกันปัญหาทางกฎหมายในภายหลัง',no:'ยังไม่ใช่ค่ะ การลงประกาศโดยไม่ตรวจโฉนดก่อนเป็นความเสี่ยงใหญ่ของนายหน้า'},
+  {q:'เจ้าของโทรมาถามว่าทำไมขายไม่ได้ 3 เดือน นายหน้าควรทำอย่างไร?',opts:['บอกว่าตลาดแย่ แล้ววางสาย','รายงานจำนวนผู้ดู feedback ราคา และเสนอปรับกลยุทธ์','บอกให้เจ้าของไปโฆษณาเอง','ยกเลิกสัญญาและคืนทรัพย์'],ans:1,ok:'ถูกต้องค่ะ! รายงานด้วยตัวเลขจริง + เสนอทางออก = มืออาชีพที่เจ้าของไว้วางใจ',no:'ยังไม่ใช่ค่ะ นายหน้ามืออาชีพต้องมีข้อมูลพร้อมรายงานและเสนอแนวทางแก้ปัญหา'},
+  {q:'ค่าคอมมิชชั่นฝากขายในไทยโดยทั่วไปอยู่ที่เท่าไหร่?',opts:['0.5% ของราคาขาย','3% ของราคาขาย','10% ของราคาขาย','คงที่ 50,000 บาท'],ans:1,ok:'ถูกต้องค่ะ! ตลาดไทยนิยม 3% แต่ต่อรองได้ขึ้นอยู่กับทรัพย์และดีล',no:'ยังไม่ใช่ค่ะ มาตรฐานตลาดไทยอยู่ที่ 3% ของราคาขายจริง'},
+];
+let qi=false,qc=0,qs2=0,qa=[];
+function initQ(){qi=true;renderQ();}
+function renderQ(){
+  const w=document.getElementById('qwrap');
+  if(qc>=qs.length){w.innerHTML='';showSc();return;}
+  const q=qs[qc];const done=qa[qc]!==undefined;
+  w.innerHTML=`<div class="qcard"><div class="qnum">ข้อ ${qc+1} / ${qs.length}</div><div class="qtxt">${q.q}</div><div class="opts">${q.opts.map((o,i)=>`<button class="opt${done?(i===q.ans?' ok':i===qa[qc]?' no':''):''}" onclick="ansQ(${i})" ${done?'disabled':''}>${String.fromCharCode(65+i)}. ${o}</button>`).join('')}</div>${done?`<div class="fb2 ${qa[qc]===q.ans?'ok':'no'}">${qa[qc]===q.ans?q.ok:q.no}</div>`:''}</div>${done?`<button class="nxt" onclick="nxtQ()">${qc<qs.length-1?'ข้อถัดไป →':'ดูผลคะแนน →'}</button>`:''}`;
+}
+function ansQ(i){if(qa[qc]!==undefined)return;qa[qc]=i;if(i===qs[qc].ans)qs2++;renderQ();}
+function nxtQ(){qc++;renderQ();}
+function showSc(){
+  document.getElementById('qscore').style.display='block';
+  const p=Math.round(qs2/qs.length*100);
+  const m=p===100?'เยี่ยมมากค่ะ! เข้าใจเรื่องฝากขายครบ':p>=80?'เก่งมากค่ะ ทบทวนข้อที่พลาดนะคะ':p>=60?'ดีค่ะ ควรทบทวนเรื่อง Exclusive vs Open Listing':'อ่านทฤษฎีและดู scenario อีกรอบแล้วทำใหม่นะคะ';
+  document.getElementById('qscore').innerHTML=`<div class="scwrap"><div style="font-size:13px;color:var(--color-text-secondary)">คะแนน</div><div class="scbig">${qs2}/${qs.length}</div><div style="font-size:13px;color:var(--color-text-secondary)">${p}%</div><div class="scmsg">${m}</div><button class="rtry" onclick="rtryQ()">ทำใหม่</button><button class="rtry" style="margin-left:8px" onclick="sendPrompt('อธิบายความแตกต่างระหว่างฝากขายและขายฝากในภาษาไทยที่เข้าใจง่ายค่ะ ↗')">ฝากขาย vs ขายฝาก ↗</button></div>`;
+}
+function rtryQ(){qc=0;qs2=0;qa=[];document.getElementById('qscore').style.display='none';renderQ();}
+</script>
